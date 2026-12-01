@@ -9,23 +9,6 @@ X-WR-CALDESC:CDFW fish planting schedule for Shaver Lake. Plants are subjec
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2025-11-30-20780-trout@tackle-box
-DTSTAMP:20251130T000000Z
-DTSTART;VALUE=DATE:20251130
-DTEND;VALUE=DATE:20251207
-TRANSP:TRANSPARENT
-SUMMARY:🐟 Trout plant: Shaver Lake
-DESCRIPTION:CDFW plans to plant Trout at Shaver Lake (Fresno County) the we
- ek of 2025-11-30. Plants are subject to change.
-URL:https://apps.wildlife.ca.gov/fishing/?stockid=20780
-GEO:37.13008;-119.28472
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Trout plant this week at Shaver Lake
-TRIGGER:-PT12H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-01-11-20780-trout@tackle-box
 DTSTAMP:20260111T000000Z
 DTSTART;VALUE=DATE:20260111
@@ -170,6 +153,23 @@ TRANSP:TRANSPARENT
 SUMMARY:🐟 Trout plant: Shaver Lake
 DESCRIPTION:CDFW plans to plant Trout at Shaver Lake (Fresno County) the we
  ek of 2026-10-18. Plants are subject to change.
+URL:https://apps.wildlife.ca.gov/fishing/?stockid=20780
+GEO:37.13008;-119.28472
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Trout plant this week at Shaver Lake
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-29-20780-trout@tackle-box
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261206
+TRANSP:TRANSPARENT
+SUMMARY:🐟 Trout plant: Shaver Lake
+DESCRIPTION:CDFW plans to plant Trout at Shaver Lake (Fresno County) the we
+ ek of 2026-11-29. Plants are subject to change.
 URL:https://apps.wildlife.ca.gov/fishing/?stockid=20780
 GEO:37.13008;-119.28472
 BEGIN:VALARM

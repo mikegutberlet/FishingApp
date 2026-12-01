@@ -9,23 +9,6 @@ X-WR-CALDESC:CDFW fish planting schedule for Chollas Park Lake. Plants are
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2025-11-30-7908-trout@tackle-box
-DTSTAMP:20251130T000000Z
-DTSTART;VALUE=DATE:20251130
-DTEND;VALUE=DATE:20251207
-TRANSP:TRANSPARENT
-SUMMARY:🐟 Trout plant: Chollas Park Lake
-DESCRIPTION:CDFW plans to plant Trout at Chollas Park Lake (San Diego Count
- y) the week of 2025-11-30. Plants are subject to change.
-URL:https://apps.wildlife.ca.gov/fishing/?stockid=7908
-GEO:32.73756;-117.06298
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Trout plant this week at Chollas Park Lake
-TRIGGER:-PT12H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2025-12-14-7908-trout@tackle-box
 DTSTAMP:20251214T000000Z
 DTSTART;VALUE=DATE:20251214
