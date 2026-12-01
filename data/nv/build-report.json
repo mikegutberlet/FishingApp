@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-23T23:47:38.894Z",
+  "startedAt": "2026-12-01T01:49:50.119Z",
   "steps": {
     "nhdLayers": [
       {
@@ -55,7 +55,6 @@
         "name": "Waterbody - Large Scale"
       }
     ],
-    "splitTiles": 1,
     "lakes": {
       "features": 1975,
       "polygons": 370,
@@ -133,5 +132,5 @@
       "carriedOver": 0
     }
   },
-  "finishedAt": "2026-11-24T00:10:39.626Z"
+  "finishedAt": "2026-12-01T02:12:49.248Z"
 }
