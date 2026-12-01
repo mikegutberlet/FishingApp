@@ -1,7 +1,6 @@
 depth: 403 https://pasta.lternet.edu/package/search/eml?defType=edismax&q=title:%22LAGOS-US%20DEPTH%22&fl=packageid,title,pubdate&rows=20
-rivers: 504 https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query?where=GNIS_NAME+IS+NOT+NULL+AND+%28GNIS_NAME+LIKE+%27%25+River%25%27+OR+GNIS_NAME+LIKE+%27%25+Creek%25%27+OR+GNIS_NAME+LIKE+%27
 {
-  "startedAt": "2026-11-24T00:17:19.105Z",
+  "startedAt": "2026-12-01T03:04:17.468Z",
   "steps": {
     "nhdLayers": [
       {
@@ -62,10 +61,10 @@ rivers: 504 https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/q
       "polygons": 3248,
       "inCalifornia": 2930
     },
-    "elevationError": "429 https://api.open-meteo.com/v1/elevation?latitude=34.14821,37.09313,36.94793,37.28859,37.06877,37.47517,37.1514,37.04172,37.41483,37.16211,37.12906,37.8417,37.89727,37.70404,36.30623,37.15791,36.57023,",
+    "elevationError": "429 https://api.open-meteo.com/v1/elevation?latitude=37.7209,38.04778,35.15093,34.67306,36.80106,36.76384,36.88811,33.44045,34.16423,33.04591,41.35775,38.40427,39.67365,41.08995,41.34703,41.1898,41.39576,",
     "elevations": {
-      "nhdKept": 603,
-      "fromDem": 2127,
+      "nhdKept": 614,
+      "fromDem": 2116,
       "missing": 200
     },
     "depthProbe": "403 https://pasta.lternet.edu/package/eml/edi/1043?filter=newest",
