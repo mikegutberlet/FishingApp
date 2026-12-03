@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-02T11:57:23.670Z",
+  "startedAt": "2026-12-03T16:01:54.849Z",
   "ndow": {
     "waters": 551
   },
@@ -72,8 +72,8 @@
     "geocoderCalls": 0
   },
   "plants": {
-    "total": 1758,
-    "new": 0,
+    "total": 1767,
+    "new": 9,
     "kept": 1758
   },
   "usgs": {
@@ -90,27 +90,57 @@
   },
   "rise": {
     "Lake Mead": {
-      "items": [],
-      "error": "Unexpected token '<', \"<U+FEFF><!\"... is not valid JSON"
+      "items": [
+        "/rise/api/catalog-item/878 Lake Mead Hoover Dam and Powerplant Intermittent Veliger Count Time Series Data",
+        "/rise/api/catalog-item/10919 Lake Mead Hoover Dam and Powerplant Intermittent Veliger Density Time Series Data",
+        "/rise/api/catalog-item/6122 Lake Mead Hoover Dam and Powerplant Daily Lake/Reservoir Release - Total-af Time Series Data",
+        "/rise/api/catalog-item/6123 Lake Mead Hoover Dam and Powerplant Daily Lake/Reservoir Elevation-ft Time Series Data",
+        "/rise/api/catalog-item/6124 Lake Mead Hoover Dam and Powerplant Daily Lake/Reservoir Storage-af Time Series Data",
+        "/rise/api/catalog-item/6125 Lake Mead Hoover Dam and Powerplant Daily Lake/Reservoir Release - Total-cfs Time Series Data",
+        "/rise/api/catalog-item/10967 Lake Mead Hoover Dam and Powerplant Daily Average Electical Conductivity Time Series Data",
+        "/rise/api/catalog-item/11370 Lake Mead (Nevada/Arizona) Sedimentation Survey Report 2001",
+        "/rise/api/catalog-item/72441 S&T Project 7109 Final Report: Exploring the Feasibility of using Unmanned Aircraft Systems in Managing Rockfall Hazard Areas"
+      ],
+      "picked": {
+        "elevation": 6123,
+        "storage": 6124
+      },
+      "points": {
+        "elevation": 62,
+        "storage": 62
+      }
     },
     "Lake Mohave": {
-      "items": [],
-      "error": "Unexpected token '<', \"<U+FEFF><!\"... is not valid JSON"
+      "items": [
+        "/rise/api/catalog-item/883 Lake Mohave Davis Dam and Powerplant Intermittent Veliger Count Time Series Data",
+        "/rise/api/catalog-item/10923 Lake Mohave Davis Dam and Powerplant Intermittent Veliger Density Time Series Data",
+        "/rise/api/catalog-item/6131 Lake Mohave Davis Dam and Powerplant Daily Lake/Reservoir Release - Total-af Time Series Data",
+        "/rise/api/catalog-item/6132 Lake Mohave Davis Dam and Powerplant Daily Water Temperature-DegF Time Series Data",
+        "/rise/api/catalog-item/6133 Lake Mohave Davis Dam and Powerplant Daily Lake/Reservoir Elevation-ft Time Series Data",
+        "/rise/api/catalog-item/6134 Lake Mohave Davis Dam and Powerplant Daily Lake/Reservoir Storage-af Time Series Data",
+        "/rise/api/catalog-item/6135 Lake Mohave Davis Dam and Powerplant Daily Lake/Reservoir Release - Total-cfs Time Series Data",
+        "/rise/api/catalog-item/133861 Lake Mohave (Arizona/Nevada) Sedimentation Survey ACAP Table 2022"
+      ],
+      "picked": {
+        "elevation": 6133,
+        "storage": 6134
+      },
+      "points": {
+        "elevation": 62,
+        "storage": 62
+      }
     }
   },
-  "keptStations": [
-    "MEAD",
-    "MOHAVE"
-  ],
+  "keptStations": [],
   "reservoirs": [
-    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-02 3913.97 / 2026-12-01 1125000",
-    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-01 4984.29 / 2026-12-01 19200",
-    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-01 4201.89 / 2026-12-01 5880",
-    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-01 4127.87 / 2026-12-01 70560",
-    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-11-30 7819.05 / 2026-11-30 5186",
-    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-01 6181.85 / 2026-12-01 21200",
-    "USBR MEAD Lake Mead: 2026-11-29 1041.39 / 2026-11-29 7073680",
-    "USBR MOHAVE Lake Mohave: 2026-11-29 639.39 / 2026-11-29 1658540"
+    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-03 3913.97 / 2026-12-02 1125000",
+    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-02 4984.42 / 2026-12-02 19420",
+    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-02 4201.91 / 2026-12-02 5892",
+    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-02 4128.1 / 2026-12-02 71380",
+    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-02 7819.09 / 2026-12-02 5199",
+    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-02 6181.86 / 2026-12-02 21210",
+    "USBR MEAD Lake Mead: 2026-12-02 1041.46 / 2026-12-02 7078530",
+    "USBR MOHAVE Lake Mohave: 2026-12-02 639.876 / 2026-12-02 1671950"
   ],
   "hab": [
     "Mountain View Pond: HAB Watch 2026-10-14 located",
@@ -120,5 +150,5 @@
     "South Meadows Community Pond: HAB Watch 2026-06-23 NO POINT",
     "Walker Lake: HAB Watch 2026-05-19 located"
   ],
-  "finishedAt": "2026-12-02T11:58:17.505Z"
+  "finishedAt": "2026-12-03T16:02:56.098Z"
 }
