@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-03T18:29:58.436Z",
+  "startedAt": "2026-12-04T07:21:36.234Z",
   "items": [
     {
       "id": "5f5fd23b82ce3550e3bff45e",
@@ -299,7 +299,7 @@
       "skip": "newer survey of this lake already saved"
     }
   ],
-  "searched": 436,
+  "searched": 432,
   "candidates": [
     "Calaveras Reservoir, California, bathymetric digital elevation model (DEM), NAVD88 (2019)",
     "Little Rock Reservoir, California, 2022 bathymetric survey and stage-storage computations",
@@ -327,5 +327,5 @@
   "hydrolakes": {
     "rows": 1701
   },
-  "finishedAt": "2026-11-03T18:32:33.395Z"
+  "finishedAt": "2026-12-04T07:23:44.127Z"
 }
