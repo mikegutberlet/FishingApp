@@ -1,6 +1,6 @@
 depth: 403 https://pasta.lternet.edu/package/search/eml?defType=edismax&q=title:%22LAGOS-US%20DEPTH%22&fl=packageid,title,pubdate&rows=20
 {
-  "startedAt": "2026-12-01T03:04:17.468Z",
+  "startedAt": "2026-12-08T02:30:40.409Z",
   "steps": {
     "nhdLayers": [
       {
@@ -61,11 +61,11 @@ depth: 403 https://pasta.lternet.edu/package/search/eml?defType=edismax&q=title:
       "polygons": 3248,
       "inCalifornia": 2930
     },
-    "elevationError": "429 https://api.open-meteo.com/v1/elevation?latitude=37.7209,38.04778,35.15093,34.67306,36.80106,36.76384,36.88811,33.44045,34.16423,33.04591,41.35775,38.40427,39.67365,41.08995,41.34703,41.1898,41.39576,",
+    "elevationError": "429 https://api.open-meteo.com/v1/elevation?latitude=41.23803,41.42664,40.84945,40.94414,41.37515,41.38026,41.9344,41.52127,41.58134,41.59078,41.56126,41.55198,41.56219,41.58334,41.94974,37.0886,38.39216,",
     "elevations": {
-      "nhdKept": 614,
-      "fromDem": 2116,
-      "missing": 200
+      "nhdKept": 649,
+      "fromDem": 2281,
+      "missing": 0
     },
     "depthProbe": "403 https://pasta.lternet.edu/package/eml/edi/1043?filter=newest",
     "depth": {
@@ -120,4 +120,4 @@ depth: 403 https://pasta.lternet.edu/package/search/eml?defType=edismax&q=title:
           "meanFt": null,
           "name": "Shasta Lake"
         },
- 
+   
