@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-01T02:56:59.901Z",
+  "startedAt": "2026-12-08T02:27:44.808Z",
   "steps": {
     "nhdLayers": [
       {
@@ -61,7 +61,7 @@
       "inState": 2244,
       "carriedOver": 0
     },
-    "elevationError": "429 https://api.open-meteo.com/v1/elevation?latitude=42.73638,42.75557,42.09831,42.29103,42.58,42.72293,42.11619,42.55798,42.95217,42.92976,42.41715,42.62141,42.13945,42.74589,42.66842,42.80542,42.28733,4",
+    "elevationError": "fetch failed",
     "elevations": {
       "nhdKept": 429,
       "fromDem": 1815,
@@ -138,5 +138,5 @@
       "carriedOver": 0
     }
   },
-  "finishedAt": "2026-12-01T03:07:38.458Z"
+  "finishedAt": "2026-12-08T02:34:24.120Z"
 }
