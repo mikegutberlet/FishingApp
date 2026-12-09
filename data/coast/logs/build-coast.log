@@ -5,32 +5,25 @@ OR layer 0 MR and MPA Boundaries, ODFW, 2015: 14; first: {"OBJECTID":1,"Name":"C
 MPA types {"CA SMCA":61,"CA Special Closure":14,"CA SMR":49,"CA SMRMA":5,"CA SMP":7,"CA SMCA (No-Take)":10,"CA FMR":8,"CA FMCA":1,"OR Marine Protected Area":8,"OR Marine Reserve":5,"OR Seabird Protection Area":1}
 mpas.json: wrote 169
 band 32.5–33.5: 234 elements, kept 128
-  band 33.5–34.5 try 1: 502
 band 33.5–34.5: 232 elements, kept 172
-  band 34.5–35.5 try 1: 502
 band 34.5–35.5: 33 elements, kept 28
+  band 35.5–36.5 try 1: 502
 band 35.5–36.5: 8 elements, kept 8
   band 36.5–37.5 try 1: 502
-band 36.5–37.5: 211 elements, kept 128
-  band 37.5–38.5 try 1: 504
-  band 37.5–38.5 try 2: 502
-  band 37.5–38.5 try 3: 502
+  band 36.5–37.5 try 2: 502
+  band 36.5–37.5 try 3: 502
+  band 36.5–37.5 try 4: 504
+band 36.5–37.5 failed (504); keeping 122 spots from the last run
 band 37.5–38.5: 397 elements, kept 160
   band 38.5–39.5 try 1: 502
 band 38.5–39.5: 33 elements, kept 33
-  band 39.5–40.5 try 1: 502
 band 39.5–40.5: 10 elements, kept 10
-  band 40.5–41.5 try 1: 502
-  band 40.5–41.5 try 2: 502
-  band 40.5–41.5 try 3: 502
-  band 40.5–41.5 try 4: 502
-band 40.5–41.5 failed (502); keeping 16 spots from the last run
+band 40.5–41.5: 59 elements, kept 18
+  band 41.5–42.5 try 1: 502
+  band 41.5–42.5 try 2: 502
 band 41.5–42.5: 46 elements, kept 20
 band 42.5–43.5: 21 elements, kept 20
-  band 43.5–44.5 try 1: 502
-  band 43.5–44.5 try 2: 502
 band 43.5–44.5: 15 elements, kept 15
-  band 44.5–45.5 try 1: 502
 band 44.5–45.5: 34 elements, kept 27
 band 45.5–46.5: 78 elements, kept 37
 spots by state and kind {"CA pier":89,"OR pier":4,"CA jetty":17,"OR jetty":18,"CA spot":5,"CA surf":32,"OR surf":7,"CA beach":497,"OR beach":70}
