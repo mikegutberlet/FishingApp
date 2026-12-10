@@ -1,1 +1,21 @@
-access or: 2902 places {"ramp":561,"camp":1673,"marina":68,"pier":20,"parking":545,"rental":12,"tackle":23}
+overpass attempt 1 failed: 504 https://overpass-api.de/api/interpreter
+overpass attempt 2 failed: 502 https://overpass-api.de/api/interpreter
+overpass attempt 1 failed: 504 https://overpass.kumi.systems/api/interpreter
+overpass attempt 2 failed: Unexpected token '<', "<?xml vers"... is not valid JSON
+overpass attempt 1 failed: Unexpected token '<', "<?xml vers"... is not valid JSON
+overpass attempt 2 failed: Unexpected token '<', "<?xml vers"... is not valid JSON
+<anonymous_script>:1
+<?xml version="1.0" encoding="UTF-8"?>
+^
+
+SyntaxError: Unexpected token '<', "<?xml vers"... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at parseJSONFromBytes (node:internal/deps/undici/undici:5959:19)
+    at successSteps (node:internal/deps/undici/undici:5940:27)
+    at fullyReadBody (node:internal/deps/undici/undici:4832:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async consumeBody (node:internal/deps/undici/undici:5949:7)
+    at async overpass (file:///home/runner/work/FishingApp/FishingApp/scripts/build-state-access.mjs:39:19)
+    at async file:///home/runner/work/FishingApp/FishingApp/scripts/build-state-access.mjs:94:42
+
+Node.js v22.23.5
