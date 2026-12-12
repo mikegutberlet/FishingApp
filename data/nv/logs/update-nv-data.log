@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-11T06:45:18.631Z",
+  "startedAt": "2026-12-12T06:42:13.679Z",
   "ndow": {
     "waters": 551
   },
@@ -73,8 +73,8 @@
   },
   "plants": {
     "total": 1774,
-    "new": 7,
-    "kept": 1767
+    "new": 0,
+    "kept": 1774
   },
   "usgs": {
     "sites": [
