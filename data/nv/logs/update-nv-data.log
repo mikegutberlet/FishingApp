@@ -1,5 +1,6 @@
+usgs: fetch failed
 {
-  "startedAt": "2026-12-12T06:42:13.679Z",
+  "startedAt": "2026-12-13T05:20:33.536Z",
   "ndow": {
     "waters": 551
   },
@@ -88,6 +89,7 @@
       "13174000 WILD HORSE RES NR GOLD CR, NV"
     ]
   },
+  "usgsError": "fetch failed",
   "rise": {
     "Lake Mead": {
       "items": [
@@ -118,4 +120,4 @@
         "/rise/api/catalog-item/6132 Lake Mohave Davis Dam and Powerplant Daily Water Temperature-DegF Time Series Data",
         "/rise/api/catalog-item/6133 Lake Mohave Davis Dam and Powerplant Daily Lake/Reservoir Elevation-ft Time Series Data",
         "/rise/api/catalog-item/6134 Lake Mohave Davis Dam and Powerplant Daily Lake/Reservoir Storage-af Time Series Data",
-        "/rise/api/catalog-item/6135 Lake Mohave Davis Dam and Powerplant Daily Lake/Reservoir Release - Total-cfs Time Se
+        "/rise/api/catalog-item/6135 Lake Mohave Davis Dam and Powerplant Daily Lake/Reserv
