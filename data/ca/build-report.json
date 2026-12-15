@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-08T02:30:40.409Z",
+  "startedAt": "2026-12-15T10:16:48.442Z",
   "steps": {
     "nhdLayers": [
       {
@@ -60,7 +60,7 @@
       "polygons": 3248,
       "inCalifornia": 2930
     },
-    "elevationError": "429 https://api.open-meteo.com/v1/elevation?latitude=41.23803,41.42664,40.84945,40.94414,41.37515,41.38026,41.9344,41.52127,41.58134,41.59078,41.56126,41.55198,41.56219,41.58334,41.94974,37.0886,38.39216,",
+    "elevationError": "fetch failed",
     "elevations": {
       "nhdKept": 649,
       "fromDem": 2281,
@@ -84,7 +84,7 @@
         "Pyramid Lake 40.033333333,-119.566666666 356ft",
         "Q172822 36.015833333,-114.737777777 594ft",
         "Pile Driver 37.227022,-116.056412 1518ft",
-        "Clear Lake 39.0616,-122.8272 26ft nearest Clear Lake 2.5km",
+        "Clear Lake (California) 39.0616,-122.8272 26ft nearest Clear Lake 7.4km",
         "Island Lake 40.615,-115.381 22ft",
         "Abilene 37.01311,-116.045193 804ft",
         "San Francisco Bay 37.6546543,-122.2374676 33ft nearest Central Lake 11.5km",
@@ -124,7 +124,7 @@
           "lon": -122.8272,
           "maxFt": 387,
           "meanFt": null,
-          "name": "Clear Lake"
+          "name": "Clear Lake (California)"
         },
         {
           "lat": 35.437222222,
@@ -142,5 +142,5 @@
       "kept": 1591
     }
   },
-  "finishedAt": "2026-12-08T03:15:27.791Z"
+  "finishedAt": "2026-12-15T10:47:32.553Z"
 }
