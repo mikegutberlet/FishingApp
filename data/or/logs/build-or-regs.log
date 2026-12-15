@@ -1,10 +1,10 @@
 {
- "startedAt": "2026-12-08T02:33:54.006Z",
+ "startedAt": "2026-12-15T10:18:14.986Z",
  "pages": {
   "license-tag-permit-fees": 1,
-  "general-statewide-regulations": 23,
   "definitions": 2,
   "license-information": 5,
+  "general-statewide-regulations": 23,
   "northwest-zone": {
    "general": 7,
    "waters": 84
@@ -43,7 +43,7 @@
   "willamette-zone",
   "southwest-zone",
   "license-tag-permit-fees",
-  "general-statewide-regulations",
+  "central-zone",
   "definitions",
   "oregon-department-of-fish-wildlife",
   "columbia-river-basin-endorsement",
@@ -52,6 +52,7 @@
   "angling-tag-instructions-codes",
   "disabilities-hunting-fishing-permit-info",
   "bag-possession-limits",
+  "general-statewide-regulations",
   "management-designations-for-marine-areas",
   "fish-species-identification",
   "select-groundfish-species",
@@ -61,7 +62,6 @@
   "northeast-zone",
   "southeast-zone",
   "marine-zone",
-  "central-zone",
   "snake-river-zone",
   "columbia-river-zone",
   "pdf"
