@@ -9,23 +9,6 @@ X-WR-CALDESC:CDFW fish planting schedule for Owens River\, Section 2. Plant
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2025-12-14-501053-trout@tackle-box
-DTSTAMP:20251214T000000Z
-DTSTART;VALUE=DATE:20251214
-DTEND;VALUE=DATE:20251221
-TRANSP:TRANSPARENT
-SUMMARY:🐟 Trout plant: Owens River\, Section 2
-DESCRIPTION:CDFW plans to plant Trout at Owens River\, Section 2 (Inyo Coun
- ty) the week of 2025-12-14. Plants are subject to change.
-URL:https://apps.wildlife.ca.gov/fishing/?stockid=501053
-GEO:37.18082;-118.26729
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Trout plant this week at Owens River\, Section 2
-TRIGGER:-PT12H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-01-11-501053-trout@tackle-box
 DTSTAMP:20260111T000000Z
 DTSTART;VALUE=DATE:20260111
