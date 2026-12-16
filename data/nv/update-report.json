@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-15T10:57:13.494Z",
+  "startedAt": "2026-12-16T06:44:53.383Z",
   "ndow": {
     "waters": 551
   },
@@ -72,8 +72,8 @@
     "geocoderCalls": 0
   },
   "plants": {
-    "total": 1774,
-    "new": 0,
+    "total": 1779,
+    "new": 5,
     "kept": 1774
   },
   "usgs": {
@@ -106,8 +106,8 @@
         "storage": 6124
       },
       "points": {
-        "elevation": 61,
-        "storage": 61
+        "elevation": 60,
+        "storage": 60
       }
     },
     "Lake Mohave": {
@@ -126,29 +126,22 @@
         "storage": 6134
       },
       "points": {
-        "elevation": 61,
-        "storage": 61
+        "elevation": 60,
+        "storage": 60
       }
     }
   },
   "keptStations": [],
   "reservoirs": [
-    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-15 3913.89 / 2026-12-14 1123000",
+    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-15 3913.89 / 2026-12-15 1123000",
     "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-14 4985.3 / 2026-12-14 20900",
-    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-14 4201.77 / 2026-12-14 5801",
-    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-14 4130.37 / 2026-12-14 80010",
+    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-15 4201.76 / 2026-12-15 5794",
+    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-15 4130.53 / 2026-12-15 80660",
     "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-14 7819.18 / 2026-12-14 5228",
     "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-14 6181.91 / 2026-12-14 21280",
     "USBR MEAD Lake Mead: 2026-12-13 1041.82 / 2026-12-13 7103510",
     "USBR MOHAVE Lake Mohave: 2026-12-13 639.765 / 2026-12-13 1668880"
   ],
-  "hab": [
-    "Mountain View Pond: HAB Watch 2026-10-14 located",
-    "Lahontan Reservoir: HAB Warning 2026-11-02 located",
-    "Lake Mohave including Placer Cove, Eagle Wash, and Cottonwood Cove: HAB Watch 2026-06-11 located",
-    "Virginia Lake: HAB Watch 2026-06-23 located",
-    "South Meadows Community Pond: HAB Watch 2026-06-23 NO POINT",
-    "Walker Lake: HAB Watch 2026-05-19 located"
-  ],
-  "finishedAt": "2026-12-15T10:58:34.262Z"
+  "habError": "504 https://nvose.org/hot-topic-harmful-algal-blooms/",
+  "finishedAt": "2026-12-16T06:47:54.399Z"
 }

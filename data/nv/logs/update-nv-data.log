@@ -1,5 +1,6 @@
+hab: 504 https://nvose.org/hot-topic-harmful-algal-blooms/
 {
-  "startedAt": "2026-12-15T10:57:13.494Z",
+  "startedAt": "2026-12-16T06:44:53.383Z",
   "ndow": {
     "waters": 551
   },
@@ -72,8 +73,8 @@
     "geocoderCalls": 0
   },
   "plants": {
-    "total": 1774,
-    "new": 0,
+    "total": 1779,
+    "new": 5,
     "kept": 1774
   },
   "usgs": {
@@ -106,8 +107,8 @@
         "storage": 6124
       },
       "points": {
-        "elevation": 61,
-        "storage": 61
+        "elevation": 60,
+        "storage": 60
       }
     },
     "Lake Mohave": {
