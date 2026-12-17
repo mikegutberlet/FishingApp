@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-16T21:53:28.780Z",
+  "startedAt": "2026-12-17T18:35:12.326Z",
   "ndow": {
     "waters": 551
   },
@@ -72,9 +72,9 @@
     "geocoderCalls": 0
   },
   "plants": {
-    "total": 1780,
-    "new": 1,
-    "kept": 1779
+    "total": 1785,
+    "new": 5,
+    "kept": 1780
   },
   "usgs": {
     "sites": [
