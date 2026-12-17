@@ -1,43 +1,43 @@
 {
-  "startedAt": "2026-12-16T21:56:00.642Z",
+  "startedAt": "2026-12-17T18:39:41.596Z",
   "schedule": {
     "windows": [
-      "2024-12-16..2025-01-15: 4",
-      "2025-01-16..2025-02-15: 35",
-      "2025-02-16..2025-03-18: 66",
-      "2025-03-19..2025-04-18: 215",
-      "2025-04-19..2025-05-19: 289",
-      "2025-05-20..2025-06-19: 202",
-      "2025-06-20..2025-07-20: 116",
-      "2025-07-21..2025-08-20: 36",
-      "2025-08-21..2025-09-20: 43",
-      "2025-09-21..2025-10-21: 38",
-      "2025-10-22..2025-11-21: 12",
-      "2025-11-22..2025-12-22: 6",
-      "2025-12-23..2026-01-22: 5",
-      "2026-01-23..2026-02-22: 40",
-      "2026-02-23..2026-03-25: 112",
-      "2026-03-26..2026-04-25: 214",
-      "2026-04-26..2026-05-26: 218",
-      "2026-05-27..2026-06-26: 176",
-      "2026-06-27..2026-07-27: 100",
-      "2026-07-28..2026-08-27: 33",
-      "2026-08-28..2026-09-27: 44",
-      "2026-09-28..2026-10-28: 32",
-      "2026-10-29..2026-11-28: 12",
-      "2026-11-29..2026-12-29: 6",
-      "2026-12-30..2027-01-29: 5",
-      "2027-01-30..2027-03-01: 54",
-      "2027-03-02..2027-04-01: 123",
-      "2027-04-02..2027-05-02: 247",
-      "2027-05-03..2027-06-02: 244",
-      "2027-06-03..2027-07-03: 162",
-      "2027-07-04..2027-08-03: 63",
-      "2027-08-04..2027-09-03: 38",
-      "2027-09-04..2027-10-04: 52",
-      "2027-10-05..2027-11-04: 24",
-      "2027-11-05..2027-12-05: 12",
-      "2027-12-06..2027-12-16: 0"
+      "2024-12-17..2025-01-16: 4",
+      "2025-01-17..2025-02-16: 35",
+      "2025-02-17..2025-03-19: 66",
+      "2025-03-20..2025-04-19: 215",
+      "2025-04-20..2025-05-20: 211",
+      "2025-05-21..2025-06-20: 228",
+      "2025-06-21..2025-07-21: 116",
+      "2025-07-22..2025-08-21: 36",
+      "2025-08-22..2025-09-21: 43",
+      "2025-09-22..2025-10-22: 38",
+      "2025-10-23..2025-11-22: 12",
+      "2025-11-23..2025-12-23: 5",
+      "2025-12-24..2026-01-23: 5",
+      "2026-01-24..2026-02-23: 40",
+      "2026-02-24..2026-03-26: 112",
+      "2026-03-27..2026-04-26: 214",
+      "2026-04-27..2026-05-27: 218",
+      "2026-05-28..2026-06-27: 176",
+      "2026-06-28..2026-07-28: 70",
+      "2026-07-29..2026-08-28: 39",
+      "2026-08-29..2026-09-28: 44",
+      "2026-09-29..2026-10-29: 32",
+      "2026-10-30..2026-11-29: 12",
+      "2026-11-30..2026-12-30: 6",
+      "2026-12-31..2027-01-30: 5",
+      "2027-01-31..2027-03-02: 50",
+      "2027-03-03..2027-04-02: 166",
+      "2027-04-03..2027-05-03: 247",
+      "2027-05-04..2027-06-03: 244",
+      "2027-06-04..2027-07-04: 162",
+      "2027-07-05..2027-08-04: 63",
+      "2027-08-05..2027-09-04: 38",
+      "2027-09-05..2027-10-05: 45",
+      "2027-10-06..2027-11-05: 27",
+      "2027-11-06..2027-12-06: 12",
+      "2027-12-07..2027-12-17: 0"
     ],
     "rows": 2915,
     "weeks": [
@@ -45,30 +45,6 @@
       "2027-11-22"
     ],
     "sample": [
-      {
-        "week": "2024-12-23",
-        "weekEnd": "2024-12-27",
-        "raw": "WAVERLY LK",
-        "zone": "Willamette",
-        "office": "Corvallis",
-        "legals": 800,
-        "trophy": 0,
-        "brood": 0,
-        "fingerling": 0,
-        "total": 800
-      },
-      {
-        "week": "2024-12-23",
-        "weekEnd": "2024-12-27",
-        "raw": "JUNCTION CITY PD",
-        "zone": "Willamette",
-        "office": "Corvallis",
-        "legals": 1300,
-        "trophy": 0,
-        "brood": 0,
-        "fingerling": 0,
-        "total": 1300
-      },
       {
         "week": "2024-12-23",
         "weekEnd": "2024-12-27",
@@ -80,6 +56,30 @@
         "brood": 0,
         "fingerling": 0,
         "total": 900
+      },
+      {
+        "week": "2024-12-23",
+        "weekEnd": "2024-12-27",
+        "raw": "WALTER WIRTH LK",
+        "zone": "Willamette",
+        "office": "Corvallis",
+        "legals": 1500,
+        "trophy": 0,
+        "brood": 0,
+        "fingerling": 0,
+        "total": 1500
+      },
+      {
+        "week": "2024-12-23",
+        "weekEnd": "2024-12-27",
+        "raw": "WAVERLY LK",
+        "zone": "Willamette",
+        "office": "Corvallis",
+        "legals": 800,
+        "trophy": 0,
+        "brood": 0,
+        "fingerling": 0,
+        "total": 800
       }
     ]
   },
@@ -90,31 +90,31 @@
       "items": 5,
       "first": [
         "Fall Chinook fishing closed on the North Coast rivers and bays (Nestucca, all Tillamook Rivers, Nehalem, and Necanicum) on December 1. Retention or targeting of Chinook salmon is prohibited for the remainder of the year.",
-        "The Trask River and North Fork Nehalem River have hatchery coho salmon. The run is winding down but there are still a few fish available in good condition. There is no retention of wild coho allowed.",
-        "It is still early for winter steelhead and numbers will be low, but the Lower Columbia tributaries, Necanicum River, and North Fork Nehalem River all get early returning hatchery steelhead that are starting to show up. Nehalem hatchery and Big Creek hatchery have already observed there first steelhead back to their traps. The Nestucca and Wilson River winter steelhead runs are usually pretty slow until January but there could be a few early fish showing up this month."
+        "The Trask River and North Fork Nehalem River have hatchery coho salmon. The run is winding down and fishing has been slow in both rivers. There is no retention of wild coho allowed.",
+        "It is still early for winter steelhead, but the Lower Columbia tributaries, Necanicum River, and North Fork Nehalem River all get early returning hatchery steelhead that are slowly starting to show up. The Nestucca and Wilson River winter steelhead runs are usually slow until January but there could be a few early fish showing up this month."
       ]
     },
     "southwest": {
       "date": "2027-02-01",
       "items": 46,
       "first": [
-        "Rogue-South Coast Wild Steelhead season runs Dec. 1 - Apr. 30. During this season, a Rogue-South Coast Steelhead Validation is required to fish for steelhead in the Rogue Basin and South Coast. Anglers who want the opportunity to keep wild winter steelhead must also purchase the Rogue-South Coast Steelhead Harvest Tag. All wild steelhead kept are recorded on this tag, not the anglers combined angling tag.",
-        "Empire, Saunders, and Butterfield Lakes were stocked recently with legal trout. Bradley Lake and Powers ponds were stocked the week of Nov 15.",
+        "Rogue-South coast wild steelhead season runs now through April 30. During this season, a Rogue-South Coast Steelhead Validation is required to fish for steelhead in the Rogue Basin and South Coast. Anglers who want the opportunity to keep wild winter steelhead must also purchase the Rogue-South Coast Steelhead Harvest Tag. All wild steelhead kept are recorded on this tag, not the anglers combined angling tag.",
+        "Empire, Saunders, and Butterfield Lakes were stocked with legal trout. Bradley Lake and Powers ponds were stocked in November.",
         "Fall Chinook fishing has ended for 2026 in the Coos Basin. (The Coquille Basin closed October 16 at the end of the coho season). Fish are on spawning grounds and in hatchery raceways, with few if any fish to be caught in the bay remaining."
       ]
     },
     "willamette": {
       "date": null,
-      "items": 3,
+      "items": 4,
       "first": [
+        "Anglers may use the two-rod validation this year in the Willamette River for hatchery spring Chinook and all other fish except sturgeon, beginning Mar. 1 downstream of Willamette Falls and May 1 upstream of Willamette Falls. More Details",
         "Timber Linn in Albany, Walter Wirth Lake and Turner Lake in Salem are in good shape and have been stocked recently.",
-        "6000. Trout Stocking : Minimal trout stocking is scheduled to occur from December through March. Regular trout stocking will resume in the spring when fish have grown to legal size.",
-        "6000. Winter Steelhead : Winter steelhead are available in the Clackamas, Sandy, and Molalla from December through March. Angler success is related to river conditions. Please check the weather and flows before planning an outing. A good rule of thumb is to fish higher in the system when flows are elevated and lower in the system when flows are low."
+        "6000. Trout Stocking: Minimal trout stocking is scheduled to occur from December through March. Regular trout stocking will resume in the spring when fish have grown to legal size."
       ]
     },
     "central": {
       "date": null,
-      "items": 3,
+      "items": 4,
       "first": [
         "Following trophy trout stockings, the Fall River has been fishing exceptionally well.",
         "Reports of consistent trout fishing on the lower Deschutes around the Trout Creek area.",
@@ -123,7 +123,7 @@
     },
     "northeast": {
       "date": null,
-      "items": 3,
+      "items": 4,
       "first": [
         "Tiger Muskies are hungry and aggressive at Phillips Reservoir. Try your luck before winter sets in. Water temperature is prime right now in the low 50°F. Fishing should remain hot until water temps drop below 45°F. As a bonus, the low water levels will concentrate fish and may make catching fish easier.",
         "Anglers are catching steelhead in the Grande Ronde, Imnaha, and Snake Rivers. Fishing jigs under bobbers has been effective for catching late fall steelhead. Angling for Coho and Chinook Salmon is now closed in the Snake and Grande Ronde Rivers.",
@@ -135,24 +135,24 @@
       "items": 8,
       "first": [
         "Fishing for trout at Lost Creek Reservoir.",
-        "Malheur Reservoir – great for Rainbow Trout from 10-22\". Common sizes are 12-16\" but we captured fish up to 22\" in our sampling this week. We also fly-fished it in the evening and morning and had catches of 10+ trout/hr. We saw people having success trolling and bank fishing with bait as well. Water temperatures were in the mid 50's. You can launch a boat from the boat ramp. Water is up to the old school bus. If you know you know.",
-        "Yellowjacket Reservoir – Great fishing without a crowd! We sampled last week and found fish from 8-18\" with a common size of 12-15\". We fished leech patterns under an indicator midday and had non-stop action. Water temperatures are in the mid-50's here, too."
+        "Malheur Reservoir – great for Rainbow Trout from 10-22\". Common sizes are 12-16\" but we captured fish up to 22\" in our sampling this fall. We also fly-fished it in the evening and morning and had catches of 10+ trout/hr. We saw people having success trolling and bank fishing with bait as well. There will likely be some ice on the reservoir now. It is unsafe to walk on.",
+        "Yellowjacket Reservoir – Great fishing without a crowd! We sampled this fall and found fish from 8-18\" with a common size of 12-15\". We fished leech patterns under an indicator midday and had non-stop action. Water temperatures are in the mid-50's here, too. The reservoir is currently ice covered but not safe to walk on."
       ]
     },
     "columbia": {
-      "date": "2026-12-10",
-      "items": 10,
+      "date": "2026-12-17",
+      "items": 13,
       "first": [
         "Current and upcoming fishing opportunities:",
         "Catch-and-release fishing for sturgeon is an option for anglers on the Columbia during the winter months.",
-        "Printable 2026 Columbia River Recreational Fisheries Harvest Estimate Summary (pdf)"
+        "Forecasts for 2027 Columbia River runs of Spring Chinook, Summer Chinook, and Sockeye salmon can be found here:"
       ]
     },
     "marine": {
-      "date": "2026-12-10",
-      "items": 29,
+      "date": "2026-12-17",
+      "items": 30,
       "first": [
-        "Precaution: Strong storm conditions have made ocean beach and jetty fishing hazardous. Extreme caution should be used when considering time/day/location to fish from the beaches or jetties.",
+        "Precaution : Strong storm conditions have made ocean beach and jetty fishing hazardous. Extreme caution should be used when considering time/day/location to fish from the beaches or jetties.",
         "As of Jan 1, 2026 , an Ocean Endorsement is needed for most recreational anglers fishing in the ocean. Check the Ocean Endorsement page for more information.",
         "Report unusual fish and ocean conditions"
       ]
@@ -225,10 +225,8 @@
       "RUNNING Y PD → Running Y Pond (Southeast)",
       "PINE NURSERY PD → Pine Nursery Pond (Central)",
       "PRINEVILLE FISHING PD → Prineville Fishing Pond (Central)",
-      "LAIRD LK → Laird Lake (Southwest)",
       "BURNS GRAVEL PD → Burns Gravel Pond (Southeast)",
-      "RED TOP LK → Red Top Lake (Southwest)",
-      "SMOCK PRAIRIE RES → Smock Prairie Reservoir (Central)",
+      "LAIRD LK → Laird Lake (Southwest)",
       "KINGSLEY RES, UPR → Upper Kingsley Reservoir (Central)",
       "HAINES PD-1 → Haines Pond 1 (Southeast)",
       "MIDDLE FK PD (HOOD R) → Middle Fork Pond (Hood River) (Central)",
@@ -237,6 +235,11 @@
       "Weaver Road Pd → Weaver Road Pond (Southwest)",
       "BURMA PD, L → Little Burma Pond (Southwest)",
       "SEVENTH ST PD → Seventh St. Pond (Northeast)",
-      "WESTON HIGHWAY PD → Weston Highway Pond (Northeast)",
+      "RED TOP LK → Red Top Lake (Southwest)",
+      "SMOCK PRAIRIE RES → Smock Prairie Reservoir (Central)",
       "COTTONWOOD PIT → Cottonwood Pit (Central)",
-      "FALL CR (WILLAMETTE R) → Fall Creek (Willamette River) (Willame
+      "FALL CR (WILLAMETTE R) → Fall Creek (Willamette River) (Willamette)",
+      "WESTON HIGHWAY PD → Weston Highway Pond (Northeast)",
+      "MCKENZIE R-1 (below Leaburg Dam) → McKenzie River 1 (Below Leaburg Dam) (Willamette)",
+      "MORROW CO OHV PARK PD #1 (Trout Lk) → Morrow County OHV Park Pond #1 (Trout Lake) (Northeast)",
+      "MORROW CO OHV PARK PD #3 (O'Brien) 
