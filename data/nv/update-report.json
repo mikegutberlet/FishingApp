@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-18T18:19:00.371Z",
+  "startedAt": "2026-12-19T17:48:41.538Z",
   "ndow": {
     "waters": 551
   },
@@ -73,8 +73,8 @@
   },
   "plants": {
     "total": 1787,
-    "new": 2,
-    "kept": 1785
+    "new": 0,
+    "kept": 1787
   },
   "usgs": {
     "sites": [
@@ -133,14 +133,14 @@
   },
   "keptStations": [],
   "reservoirs": [
-    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-18 3913.88 / 2026-12-17 1123000",
-    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-17 4985.49 / 2026-12-17 21220",
-    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-17 4201.73 / 2026-12-17 5776",
-    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-18 4131.01 / 2026-12-18 82620",
-    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-17 7819.2 / 2026-12-17 5234",
-    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-17 6181.93 / 2026-12-17 21310",
-    "USBR MEAD Lake Mead: 2026-12-17 1041.9 / 2026-12-17 7109070",
-    "USBR MOHAVE Lake Mohave: 2026-12-17 640.203 / 2026-12-17 1680990"
+    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-19 3913.88 / 2026-12-18 1123000",
+    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-18 4985.57 / 2026-12-18 21360",
+    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-18 4201.72 / 2026-12-18 5766",
+    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-19 4131.16 / 2026-12-19 83250",
+    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-18 7819.2 / 2026-12-18 5234",
+    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-18 6181.93 / 2026-12-18 21310",
+    "USBR MEAD Lake Mead: 2026-12-18 1041.91 / 2026-12-18 7109760",
+    "USBR MOHAVE Lake Mohave: 2026-12-18 640.205 / 2026-12-18 1681050"
   ],
   "hab": [
     "Mountain View Pond: HAB Watch 2026-10-14 located",
@@ -150,5 +150,5 @@
     "South Meadows Community Pond: HAB Watch 2026-06-23 NO POINT",
     "Walker Lake: HAB Watch 2026-05-19 located"
   ],
-  "finishedAt": "2026-12-18T18:20:22.744Z"
+  "finishedAt": "2026-12-19T17:50:05.438Z"
 }
