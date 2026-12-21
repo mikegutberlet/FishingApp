@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-20T17:54:13.719Z",
+  "startedAt": "2026-12-21T21:47:43.669Z",
   "ndow": {
     "waters": 551
   },
@@ -133,14 +133,14 @@
   },
   "keptStations": [],
   "reservoirs": [
-    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-20 3913.87 / 2026-12-19 1123000",
-    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-19 4985.64 / 2026-12-19 21470",
-    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-19 4201.71 / 2026-12-19 5760",
-    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-20 4131.33 / 2026-12-20 83960",
-    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-19 7819.21 / 2026-12-19 5237",
-    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-19 6181.91 / 2026-12-19 21280",
-    "USBR MEAD Lake Mead: 2026-12-19 1041.93 / 2026-12-19 7111150",
-    "USBR MOHAVE Lake Mohave: 2026-12-19 640.009 / 2026-12-19 1675620"
+    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-21 3913.9 / 2026-12-21 1122000",
+    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-20 4985.72 / 2026-12-20 21610",
+    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-20 4201.71 / 2026-12-20 5762",
+    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-21 4131.53 / 2026-12-21 84800",
+    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-20 7819.21 / 2026-12-20 5246",
+    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-20 6181.89 / 2026-12-20 21250",
+    "USBR MEAD Lake Mead: 2026-12-20 1041.89 / 2026-12-20 7108370",
+    "USBR MOHAVE Lake Mohave: 2026-12-20 640.07 / 2026-12-20 1677310"
   ],
   "hab": [
     "Mountain View Pond: HAB Watch 2026-10-14 located",
@@ -150,5 +150,5 @@
     "South Meadows Community Pond: HAB Watch 2026-06-23 NO POINT",
     "Walker Lake: HAB Watch 2026-05-19 located"
   ],
-  "finishedAt": "2026-12-20T17:55:48.727Z"
+  "finishedAt": "2026-12-21T21:49:10.775Z"
 }
