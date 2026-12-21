@@ -1,44 +1,65 @@
-  503 https://web.archive.org/cdx/search/cdx?url=nrm.dfg.ca.gov%2FFishPlants%2F*&output=json&fl=timestamp,original,digest&filter=statuscode:200&collapse=digest
-  429 https://web.archive.org/web/20261130201201id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261130201201id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  503 https://web.archive.org/cdx/search/cdx?url=www.dfg.ca.gov%2Ffish%2FHatcheries%2FFishPlanting%2F*&output=json&fl=timestamp,original,digest&filter=statuscode:200&collapse=digest
+  503 https://web.archive.org/cdx/search/cdx?url=www.dfg.ca.gov%2Ffish%2FHatcheries%2FFishPlanting%2F*&output=json&fl=timestamp,original,digest&filter=statuscode:200&collapse=digest
+  429 https://web.archive.org/web/20260819153232id_/https://www.nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20260819153232id_/https://www.nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20260819153232id_/https://www.nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20260819153232id_/https://www.nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261130201201id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261130201201id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  fetch failed https://web.archive.org/web/20261201210537id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  fetch failed https://web.archive.org/web/20261201210537id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  fetch failed https://web.archive.org/web/20261201210537id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  fetch failed https://web.archive.org/web/20261201210537id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  fetch failed https://web.archive.org/web/20261202172546id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  fetch failed https://web.archive.org/web/20261202172546id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261130201201id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261130201201id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261201210537id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261201210537id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261201210537id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261201210537id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261202172546id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261202172546id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261202172546id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261202172546id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261205161355id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   429 https://web.archive.org/web/20261205161355id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  fetch failed https://web.archive.org/web/20261205161355id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   429 https://web.archive.org/web/20261205161355id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261207110345id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261207110345id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261207110345id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261207110345id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261207175614id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261207175614id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261205161355id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261207110345id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261207110345id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261207110345id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261207110345id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261207175614id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261207175614id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   429 https://web.archive.org/web/20261207175614id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   429 https://web.archive.org/web/20261207175614id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   429 https://web.archive.org/web/20261209211212id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261209211212id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261209211212id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261209211212id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261209211212id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261211141927id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  fetch failed https://web.archive.org/web/20261211141927id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261211141927id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261211141927id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261211141927id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   fetch failed https://web.archive.org/web/20261211220940id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261211220940id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261211220940id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261211220940id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261211220940id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261211220940id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261211220940id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   429 https://web.archive.org/web/20261213211926id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
   429 https://web.archive.org/web/20261213211926id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261213211926id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
-  429 https://web.archive.org/web/20261213211926id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261213211926id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261213211926id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261214223149id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261214223149id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261214223149id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261214223149id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261215164357id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261215164357id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261215164357id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261215164357id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261216163534id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261216163534id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261216163534id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261216163534id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261218195236id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261218195236id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  fetch failed https://web.archive.org/web/20261218195236id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
+  429 https://web.archive.org/web/20261218195236id_/https://nrm.dfg.ca.gov/FishPlants/PublicPlantSearch
 CDFW anadromous hatchery releases, 2018 on: 3717 releases
 0 new copies/reports read; 33105 records, 1658 sources
 stock-history: 827 waters (568 matched to a stocked or mapped water, 9 ambiguous names), 2001–2026
