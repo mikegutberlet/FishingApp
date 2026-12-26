@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-25T19:25:22.458Z",
+  "startedAt": "2026-12-26T18:16:52.012Z",
   "ndow": {
     "waters": 551
   },
@@ -133,15 +133,15 @@
   },
   "keptStations": [],
   "reservoirs": [
-    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-25 3913.83 / 2026-12-24 1121000",
-    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-24 4985.91 / 2026-12-24 21930",
-    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-24 4201.64 / 2026-12-24 5713",
-    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-25 4132.01 / 2026-12-25 86850",
-    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-24 7819.28 / 2026-12-24 5260",
-    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-24 6181.93 / 2026-12-24 21310",
-    "USBR MEAD Lake Mead: 2026-12-24 1042.19 / 2026-12-24 7129230",
-    "USBR MOHAVE Lake Mohave: 2026-12-24 640.084 / 2026-12-24 1677700"
+    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-26 3913.8 / 2026-12-25 1121000",
+    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-25 4985.99 / 2026-12-25 22070",
+    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-25 4201.61 / 2026-12-25 5695",
+    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-26 4132.11 / 2026-12-26 87280",
+    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-25 7819.33 / 2026-12-25 5276",
+    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-25 6181.94 / 2026-12-25 21320",
+    "USBR MEAD Lake Mead: 2026-12-25 1042.26 / 2026-12-25 7134100",
+    "USBR MOHAVE Lake Mohave: 2026-12-25 640.207 / 2026-12-25 1681100"
   ],
   "habError": "504 https://nvose.org/hot-topic-harmful-algal-blooms/",
-  "finishedAt": "2026-12-25T19:27:05.577Z"
+  "finishedAt": "2026-12-26T18:17:56.519Z"
 }
