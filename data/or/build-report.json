@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-21T21:14:58.372Z",
+  "startedAt": "2026-12-28T22:52:44.852Z",
   "steps": {
     "nhdLayers": [
       {
@@ -55,18 +55,69 @@
         "name": "Waterbody - Large Scale"
       }
     ],
-    "splitTiles": 1,
+    "splitTiles": 30,
+    "failedTiles": [
+      {
+        "layerId": 12,
+        "x": -122.96875,
+        "y": 42.99,
+        "size": 0.03125,
+        "error": "504 https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?wh"
+      },
+      {
+        "layerId": 12,
+        "x": -122.96875,
+        "y": 43.02125,
+        "size": 0.03125,
+        "error": "504 https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?wh"
+      },
+      {
+        "layerId": 12,
+        "x": -118.21875,
+        "y": 42.99,
+        "size": 0.03125,
+        "error": "504 https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?wh"
+      },
+      {
+        "layerId": 12,
+        "x": -118.1875,
+        "y": 42.99,
+        "size": 0.03125,
+        "error": "504 https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?wh"
+      },
+      {
+        "layerId": 12,
+        "x": -118.1875,
+        "y": 43.02125,
+        "size": 0.03125,
+        "error": "504 https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?wh"
+      },
+      {
+        "layerId": 4,
+        "x": -123.4375,
+        "y": 42.3025,
+        "size": 0.03125,
+        "error": "504 https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/4/query?whe"
+      },
+      {
+        "layerId": 4,
+        "x": -123.40625,
+        "y": 42.33375,
+        "size": 0.03125,
+        "error": "504 https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/4/query?whe"
+      }
+    ],
     "lakes": {
-      "features": 3312,
+      "features": 3315,
       "polygons": 2320,
       "inState": 2244,
       "carriedOver": 0
     },
-    "elevationError": "fetch failed",
+    "elevationError": "429 https://api.open-meteo.com/v1/elevation?latitude=43.00422,43.83577,44.27178,44.71708,44.68563,44.89246,44.9538,44.99588,42.57784,43.0506,44.34923,44.91433,45.20848,45.1898,42.43333,42.22058,43.47567,4",
     "elevations": {
-      "nhdKept": 429,
-      "fromDem": 1815,
-      "missing": 0
+      "nhdKept": 322,
+      "fromDem": 1422,
+      "missing": 500
     },
     "depthProbe": "403 https://pasta.lternet.edu/package/eml/edi/1043?filter=newest",
     "depth": {
@@ -127,17 +178,7 @@
         }
       ]
     },
-    "rivers": {
-      "layer": 4,
-      "segments": 51135,
-      "named": 11563,
-      "kept": 1173,
-      "inLakes": {
-        "lakes": 538,
-        "labels": 58
-      },
-      "carriedOver": 0
-    }
+    "riversError": "out of time (30 tiles split, 7 skipped)"
   },
-  "finishedAt": "2026-12-21T21:41:46.322Z"
+  "finishedAt": "2026-12-29T00:52:53.811Z"
 }
