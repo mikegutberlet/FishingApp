@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-29T20:55:42.644Z",
+  "startedAt": "2026-12-30T23:19:24.508Z",
   "ndow": {
     "waters": 551
   },
@@ -106,8 +106,8 @@
         "storage": 6124
       },
       "points": {
-        "elevation": 62,
-        "storage": 62
+        "elevation": 61,
+        "storage": 61
       }
     },
     "Lake Mohave": {
@@ -126,19 +126,19 @@
         "storage": 6134
       },
       "points": {
-        "elevation": 62,
-        "storage": 62
+        "elevation": 61,
+        "storage": 61
       }
     }
   },
   "keptStations": [],
   "reservoirs": [
-    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-29 3913.79 / 2026-12-28 1120000",
-    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-28 4986.22 / 2026-12-28 22460",
-    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-28 4201.57 / 2026-12-28 5669",
-    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-29 4132.55 / 2026-12-29 89200",
-    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-28 7819.45 / 2026-12-28 5314",
-    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-28 6181.94 / 2026-12-28 21320",
+    "USGS 10288500 Walker Lake near Hawthorne, NV: 2026-12-30 3913.77 / 2026-12-29 1120000",
+    "USGS 10297000 Topaz Lake near Topaz, CA: 2026-12-29 4986.29 / 2026-12-29 22580",
+    "USGS 10301700 Weber Reservoir near Schurz, NV: 2026-12-29 4201.58 / 2026-12-29 5678",
+    "USGS 10312100 Lahontan Reservoir near Fallon, NV: 2026-12-30 4132.73 / 2026-12-30 89990",
+    "USGS 10336710 Marlette Lake near Carson City, NV: 2026-12-29 7819.5 / 2026-12-29 5330",
+    "USGS 13174000 Wild Horse Reservoir near Gold Cr, NV: 2026-12-29 6181.97 / 2026-12-29 21360",
     "USBR MEAD Lake Mead: 2026-12-28 1042.46 / 2026-12-28 7148020",
     "USBR MOHAVE Lake Mohave: 2026-12-28 640.088 / 2026-12-28 1677810"
   ],
@@ -150,5 +150,5 @@
     "South Meadows Community Pond: HAB Watch 2026-06-23 NO POINT",
     "Walker Lake: HAB Watch 2026-05-19 located"
   ],
-  "finishedAt": "2026-12-29T20:56:38.535Z"
+  "finishedAt": "2026-12-30T23:20:24.032Z"
 }
