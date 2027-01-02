@@ -1,5 +1,5 @@
 // Caches the app shell so it opens with no signal on the water. Your data is in IndexedDB, not here.
-const CACHE = 'tackle-box-v49';
+const CACHE = 'tackle-box-v50';
 // One file per line. Add new files here and bump CACHE.
 const SHELL = [
   './',
@@ -169,6 +169,12 @@ const SHELL = [
   'game-plan.js',
   'spot-book.js',
   'views/tabs/know.js',
+  'ice.js',
+  'ice-model-core.js',
+  'ice-words-core.js',
+  'avalanche-core.js',
+  'views/ice-card.js',
+  'views/ice-today.js',
   'coast.css',
   'coast.js',
   'coast-map.js',

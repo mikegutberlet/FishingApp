@@ -22,3 +22,15 @@
 .kw-mine { color: var(--accent); font-size: 11px; margin-top: 2px; }
 .kw-today { margin: 0 12px 10px; color: var(--muted); line-height: 1.35; }
 .kw-today:empty { display: none; }
+/* The Ice card (views/ice-card.js) and the Today ice pieces (views/ice-today.js). */
+.kw-icecard .kw-line { grid-template-columns: 96px 1fr; padding: 6px 0; border-top: 1px solid var(--line); }
+.kw-icecard .kw-line:first-child { border-top: 0; }
+.kw-warn.kw-bad { background: rgba(197,48,48,.13); border-left-color: #c53030; }
+.kw-hole { margin: 8px 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.kw-ice-today h4 { margin: 10px 0 4px; font-size: 14px; }
+.kw-watch { padding: 6px 10px; margin: 4px 0; border-left: 4px solid var(--line); border-radius: 6px; line-height: 1.4; }
+.kw-watch.kw-bad { border-left-color: #c53030; background: rgba(197,48,48,.08); }
+.kw-guide { border-collapse: collapse; margin: 6px 0; }
+.kw-guide th, .kw-guide td { text-align: left; padding: 3px 12px 3px 0; border-bottom: 1px solid var(--line); }
+.kw-icelist .lake-item { align-items: flex-start; padding: 6px 0; }
+.kw-icelist .chip { flex: none; white-space: nowrap; margin-left: 8px; font-size: 13px; }

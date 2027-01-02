@@ -59,3 +59,14 @@ export const BEAR_UNITS = [
   { re: /\b(desolation|hoover|emigrant|dinkey lakes|kaiser|mokelumne|carson-iceberg|south sierra|domeland|granite chief|mount rose) wilderness\b/i, level: 'recommended', text: unit => `${unit}: carry a bear canister for overnight trips (required in parts of the Sierra, and bears here know about food hung in trees).` },
 ];
 export const BEAR_DEFAULT = 'Camping in bear country: keep food, coolers and scented things locked in your vehicle or a bear box, never in the tent.';
+
+// What to carry onto the ice, for the checklist's "On the ice" section: [key, text].
+export const ICE_GEAR = [
+  ['picks', 'Ice picks worn around your neck, outside your jacket: the way to pull yourself out.'],
+  ['spud', 'Spud bar to test the ice ahead of every few steps on the way out.'],
+  ['auger', 'Auger and a tape to drill and measure as you go (log the hole on the Ice card).'],
+  ['cleats', 'Ice cleats for your boots.'],
+  ['rope', 'Throw rope, 50 ft, and a float coat or life jacket on early or late ice.'],
+  ['dry', 'Dry clothes and a blanket in a dry bag, and a way to make heat.'],
+  ['sled', 'Sled for the gear, and someone who knows where you are: never go out alone on unknown ice.'],
+];

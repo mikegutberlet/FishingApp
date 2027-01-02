@@ -12,7 +12,7 @@ import { listPacks, packId, offlineDialog } from '../offline.js';
 import { cached as campingCached } from '../camping.js';
 import { $, esc, fmtDate, showView, status } from '../ui.js';
 import { toDepth, units } from '../units.js';
-import { SHARED_WATERS, LICENSE, BOAT_STATE, BOAT_WATERS, PASS_WATERS, PASS_UNITS, BEAR_UNITS, BEAR_DEFAULT } from '../trip-rules.js';
+import { SHARED_WATERS, LICENSE, BOAT_STATE, BOAT_WATERS, PASS_WATERS, PASS_UNITS, BEAR_UNITS, BEAR_DEFAULT, ICE_GEAR } from '../trip-rules.js';
 import { lastNextTime, nextTimeHtml } from './debrief.js';
 import { tackleLabel } from './tackle.js';
 
@@ -136,6 +136,21 @@ async function offlineItem(lake) {
     : { id: 'offline', tone: 'warn', text: 'Map not saved for offline. Save it while you have signal.', more: '<a href="#" data-go-offline>Save for offline</a>' };
 }
 
+// Ice gear and the day's ice warnings, when the water is iced (see ice.js); null otherwise.
+async function iceSection(lake, day, w) {
+  try {
+    const { couldIce, iceEvidence, avalancheAt, coldOn } = await import('../ice.js');
+    if (!couldIce(lake, Date.parse(day + 'T12:00'))) return null;
+    // Today's saved look at the ice if there is one (the Ice card or Today made it), so the list doesn't wait on the network twice.
+    let ev = await iceEvidence(lake, { net: false });
+    if (ev.weatherDay !== localKey()) ev = await iceEvidence(lake);
+    if (!ev.iced && !ev.unsafe) return null;
+    const [{ evidenceLine }, { iceItems }, avy] = await Promise.all([import('./ice-today.js'), import('../ice-model-core.js'), avalancheAt(lake.lat, lake.lon).catch(() => null)]);
+    return iceItems({ gear: ICE_GEAR, line: evidenceLine(ev), unsafe: ev.unsafe, weak: ev.weak, cold: coldOn(w, day), avy })
+      .map(x => x.link ? { ...x, more: `<a href="${esc(x.link)}" target="_blank" rel="noopener">Read the avalanche forecast ↗</a>` } : x);
+  } catch (e) { console.warn('ice checklist:', e.message); return null; }
+}
+
 let back = null;
 const goBack = () => typeof back === 'function' ? back() : showView(back);
 export async function openChecklist(lakeId, day = localKey(), { from = 'today' } = {}) {
@@ -166,13 +181,14 @@ export async function openChecklist(lakeId, day = localKey(), { from = 'today' }
   $('#go-next').innerHTML = nextTimeHtml(await lastNextTime(lake.id));
   const w = await weatherFor(lake.lat, lake.lon).catch(() => null);
   const units_ = await landUnits(lake);
-  const [license, lures, offline, mine] = await Promise.all([licenseSection(lake, day), luresSection(lake, day, w), offlineItem(lake), db.all('checklist')]);
+  const [license, lures, offline, mine, ice] = await Promise.all([licenseSection(lake, day), luresSection(lake, day, w), offlineItem(lake), db.all('checklist'), iceSection(lake, day, w)]);
   const own = mine.filter(x => (!x.lakeId || x.lakeId === lake.id) && (!x.overnight || overnight)).sort((a, b) => (a.lakeId ? 1 : 0) - (b.lakeId ? 1 : 0) || a.text.localeCompare(b.text));
   const sections = [
     ['🪪 License', license],
     ...(boat ? [['🚤 Boat', boatSection(lake)]] : []),
     ['🎟️ Passes and permits', passSection(lake, units_), units_ == null ? 'Open this water’s Camping tab once with signal and this checks the forest around it for passes.' : 'No pass known for this water. Posted signs at the parking area have the final word.'],
     ...(overnight ? [['🐻 Food and bears', bearSection(units_)]] : []),
+    ...(ice ? [['🧊 On the ice', ice]] : []),
     ['🧥 Layers for the forecast', w ? layersFrom(w, day, overnight) : [], w ? '' : 'Forecast not available (offline?). Check it before you leave.'],
     ['🎣 What worked on days like this', lures.items, lures.note],
     ['📶 No signal out there?', [offline]],

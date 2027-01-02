@@ -80,6 +80,21 @@ It is a PWA: open it once in Safari/Chrome, choose **Add to Home Screen**, and i
 * **New since last visit:** the lake list badges saved waters with CDFW plants added since you last opened their Stocking tab.
 * **Catch form warnings:** as you log a catch, a *Check the regs* box above Save flags a closed season, catch-and-release-only rules, wild fish that must go back, size minimums and the daily bag limit (counting what you've kept there that day). It never blocks saving. `CA.regsFor(lake)` and `CA.catchWarnings(lake, catch)` are the API behind it.
 
+## Ice fishing
+
+Nobody publishes measured ice thickness for lakes in California, Nevada or Oregon, so the app ranks what there is by how much to trust it and says which is which.
+
+* **Ice card** (Game plan tab, on waters high enough to freeze; the report and estimate rows show October to May, the ice-on and ice-off dates all year):
+  * **Your last hole**: tap *Log a hole* after you drill: inches of ice, clear or white ice, snow on top, a note and where you stood. It is the only measurement the app has, it leads the card, and it corrects the estimate for 30 days. Drill more than one in a day and the thinnest leads.
+  * **Reported**: what the state agency wrote about ice on this water, with its date and a link (NDOW's weekly reports in Nevada, ODFW's zone reports in Oregon). A line counts for three weeks; an undated one never does. Only wording that is plainly about ice thickness gives a figure (fish lengths, snow on the ice and "you need 4 inches" advice are left out). "Unsafe ice" from the agency goes on top in red and removes the estimate. California publishes no ice reports, so the card says so and offers a search.
+  * **Estimate**: a rough range ("roughly 7 to 12 in") grown from the season's daily air temperatures at the water: freezing days build ice, thaws melt it, snowfall adds weaker white ice, bigger lakes freeze later. Tuned against 17 past agency and resort ice figures from Wildhorse, Cave Lake, Comins, Illipah, Ruby Lake, South Fork and Caples (its range overlaps 16 of them and is never wholly above one; the table is `scripts/test/fixtures/ice-cases.json`). **It is not a measurement** and the card says so every time. Waters bigger or deeper than those (over 3,000 acres or 150 ft) get no number: big, deep lakes freeze late, in part or not at all. With no signal the card uses the weather it saved, says from which day, and gives no estimate once that is more than three days old.
+  * **Stay off** warnings after two days above 36°F or rain on the ice, and when the ice is going out.
+  * **Watch out today**: avalanche danger where the water is (avalanche.org: the Sierra, Shasta, Bridgeport and Eastern Sierra centers in California and the Oregon centers; no center forecasts in Nevada), the coldest it will feel and frostbite risk, and a reservoir dropping under its ice.
+  * **How thick is enough**: the Minnesota DNR's guide for new clear ice (4 in on foot, 5 to 7 in for a snowmobile), doubled for white ice.
+* **Today**: an *Ice reports* card lists every current ice line in Nevada's and Oregon's reports, newest first (tap a Nevada water to open it), and each favorite water that is iced shows one ice line.
+* **Before you go**: iced waters get an *On the ice* section: what is known about the ice, frostbite cold, avalanche danger of Considerable or worse, and the gear (ice picks, spud bar, auger, cleats, throw rope, dry clothes).
+* **Getting there**: the Today card shows the avalanche danger where a center forecasts.
+
 ## Insights, privacy and sharing
 
 * **Days like today** (Journal → Stats, and the Today screen): every catch is scored by how much its day resembles today (date in the season, pressure trend, air temp, wind, moon, time of day, same water), and the card says which species, lures, depths, hours and waters produced on the most similar days. Computed on the device.
@@ -227,7 +242,7 @@ A first-run welcome (once, for new people) walks through what the app is, what s
 ## Privacy model
 
 * Catches, notes, photos, spots, depth data and stocking records live only in the browser's IndexedDB on your phone.
-* The only outbound calls are: lake coordinates to Open-Meteo and USGS for conditions, map tile requests, and Windy when you open that panel. None carry your catch data.
+* The only outbound calls are: lake coordinates to Open-Meteo and USGS for conditions (and to Open-Meteo for the season's daily temperatures behind the ice estimate), the avalanche.org danger map (the same request for everyone: no coordinates are sent), map tile requests, and Windy when you open that panel. None carry your catch data or your ice notes.
 * Because nothing is stored server-side, the app can be hosted anywhere static (even public GitHub Pages) without exposing data. Back up regularly: if you clear the browser's site data, the data goes with it.
 
 ## Running it
@@ -267,6 +282,7 @@ Reverse-engineering other apps isn't needed: the public sources above cover cond
 * `states/index.js`: which state's data serves a water, and the state picked in Lakes
 * `states/ca.js`: California stocking, reservoir, statewide water, depth-survey and history lookups
 * `states/nv.js`, `states/common.js`: Nevada, built on lookups shared by states added after California
+* `ice.js`, `ice-model-core.js`, `ice-words-core.js`, `avalanche-core.js`, `views/ice-card.js`, `views/ice-today.js`: ice fishing (the evidence for a water, the thickness estimate and its rules, the reader for agency ice lines, avalanche zones, the Ice card and the Today pieces)
 * `scripts/update-ca-data.mjs`: nightly CDFW plants, stocked waters and CDEC levels → `data/ca/`
 * `scripts/build-ca-waters.mjs`, `build-ca-history.mjs`: weekly statewide water list and history
 * `scripts/build-ca-bathymetry.mjs`: monthly depth contours → `data/ca/bathymetry/`

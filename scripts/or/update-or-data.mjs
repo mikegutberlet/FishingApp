@@ -14,6 +14,7 @@
 
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { inOutline, STATES } from '../states.mjs';
+import { pickReportDate } from './report-date.mjs';
 
 const OUT = new URL('../../data/or/', import.meta.url);
 const OR = STATES.or;
@@ -316,7 +317,8 @@ async function recreationReport() {
     try {
       const html = await getText(url);
       const main = (html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? html).replace(/<(script|style|nav|header|footer|noscript)[\s\S]*?<\/\1>/gi, '');
-      const date = isoDate(clean(main.match(/<time[^>]*>([\s\S]*?)<\/time>/i)?.[1] ?? '')) ?? isoDate(clean(main).match(/(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/)?.[0] ?? '');
+      const date = pickReportDate({ timeEl: isoDate(clean(main.match(/<time[^>]*>([\s\S]*?)<\/time>/i)?.[1] ?? '')), weekOf,
+        pageDates: (clean(main).match(/(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/g) ?? []).map(isoDate).filter(Boolean) });
       const items = [];
       let section = null;
       for (const m of main.matchAll(/<(h[2-6]|p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
@@ -328,7 +330,7 @@ async function recreationReport() {
         items.push(section && section === section.toUpperCase() && !t.toUpperCase().includes(section) ? `${section[0]}${section.slice(1).toLowerCase()}. ${t}` : t);
       }
       log.date = date; log.items = items.length; log.first = items.slice(0, 3);
-      out.push({ zone, date: date ?? weekOf, url, items: [...new Set(items)].slice(0, 80) });
+      out.push({ zone, date, url, items: [...new Set(items)].slice(0, 80) });
     } catch (e) { log.error = e.message; }
   }
   return out;
