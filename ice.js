@@ -60,7 +60,8 @@ export async function seasonWeather(lat, lon, { net = true } = {}) {
     const next = s ?? { start, t: [], snow: [], rain: [] }, p = { latitude: (+lat).toFixed(2), longitude: (+lon).toFixed(2) };
     const lastKnown = next.t.findLastIndex(Number.isFinite);
     // Days the forecast service can no longer reach and the phone doesn't have: from the archive, once.
-    if (at > 92 && lastKnown < at - 92) merge(next, await getDaily('https://archive-api.open-meteo.com/v1/archive', { ...p, start_date: localKey(addDays(Date.parse(start + 'T12:00'), Math.max(0, lastKnown + 1))), end_date: localKey(addDays(Date.now(), -92)) }));
+    // Without them the count starts a little late, which only makes the estimate thinner.
+    if (at > 92 && lastKnown < at - 92) await getDaily('https://archive-api.open-meteo.com/v1/archive', { ...p, start_date: localKey(addDays(Date.parse(start + 'T12:00'), Math.max(0, lastKnown + 1))), end_date: localKey(addDays(Date.now(), -92)) }).then(d => merge(next, d), e => console.warn('ice season archive:', e.message));
     merge(next, await getDaily('https://api.open-meteo.com/v1/forecast', { ...p, past_days: Math.min(92, Math.max(1, at)), forecast_days: 3 }));
     for (let i = 0; i < next.t.length; i++) { next.t[i] ??= null; next.snow[i] ??= null; next.rain[i] ??= null; } // no holes in the stored arrays
     next.day = today;
@@ -102,8 +103,9 @@ export async function allIceReports() {
 
 // ---------- The evidence for one water ----------
 // { rule (know-water's ice-on/ice-off estimate), holes (your measured ones, newest first), lastNote, report,
-//   est ({ lo, hi, mid, frozenDays, anchored } in inches, or null), estNote (why there is no estimate), old (the
-//   weather is a saved copy), weak ('warm' | 'rain' | null), unsafe, iced }
+//   est ({ lo, hi, mid, frozenDays, anchored } in inches, or null), estNote (why there is no estimate), looked (the
+//   season's weather was read), saysOpen (open water was noted or reported, so no estimate), old (the weather is a
+//   saved copy), weak ('warm' | 'rain' | null), unsafe, iced }
 export async function iceEvidence(lake, { logs = null, allLogs = null, lakes = null, net = true } = {}) {
   const today = localKey();
   logs ??= lake.id && !lake.unsaved ? await db.byLake('iceLogs', lake.id) : [];
@@ -113,13 +115,13 @@ export async function iceEvidence(lake, { logs = null, allLogs = null, lakes = n
   const holes = logs.filter(l => +l.thicknessIn > 0);
   const report = await agencyIce(lake);
   const saysOpen = (noteDays != null && noteDays <= 14 && lastNote.state === 'open') || (report?.current && report.flag === 'open' && !(noteDays != null && noteDays <= 14));
-  let est = null, estNote = null, weak = null, old = false;
+  let est = null, estNote = null, weak = null, old = false, looked = false;
   const look = rule?.state !== 'never' && (couldIce(lake) || (noteDays != null && noteDays <= 30) || report?.current);
   if (look && lake.lat != null) {
     const s = await seasonWeather(lake.lat, lake.lon, { net });
     if (!s) estNote = 'No estimate: the season\'s weather could not be loaded (no signal?).';
     else {
-      old = s.old;
+      old = s.old; looked = true;
       const last = Math.min(s.today, s.t.length - 1);
       weak = weakening({ past: s.t.slice(0, last + 1).filter(Number.isFinite), next: s.t.slice(last + 1, last + 3).filter(Number.isFinite), rainMm48: (s.rain[last] ?? 0) + (s.rain[last - 1] ?? 0) });
       if (!saysOpen) {
@@ -132,7 +134,7 @@ export async function iceEvidence(lake, { logs = null, allLogs = null, lakes = n
     }
   }
   const unsafe = !!(report?.current && report.flag === 'unsafe');
-  return { rule, holes, lastNote, noteDays, report, est, estNote, old, weak, unsafe, iced: isIced({ noteDays, noteState: lastNote?.state ?? null, report, lo: est?.lo ?? null, ruleState: rule?.state ?? null }) };
+  return { rule, holes, lastNote, noteDays, report, est, estNote, old, looked, saysOpen: !!saysOpen, weak, unsafe, iced: isIced({ noteDays, noteState: lastNote?.state ?? null, report, lo: est?.lo ?? null, ruleState: rule?.state ?? null }) };
 }
 
 // A drilled hole: inches of ice, what kind, snow on top, a note and where. Kept with your ice notes (it is one: the
