@@ -12,6 +12,7 @@
 //   - A thaw day melts MELT cm per degree above freezing.
 //   - Snow that falls on the ice on freezing days adds SNOW_ICE cm of white ice per cm of snowfall (flooded,
 //     refrozen slush: most of a Sierra lake's ice), which melts SNOW_MELT cm per degree on thaw days.
+import { dangerText } from './avalanche-core.js';
 const ALPHA = 1.2, LAG0 = 6, LAG_SIZE = 0.3, MELT = 0.2, SNOW_ICE = 0.12, SNOW_MELT = 0.05;
 const SPREAD = 1 / 3;       // the range is the middle give or take a third, so the high end is twice the low end
 const MIN_WIDTH = 3;        // ...and never narrower than 3 in
@@ -122,4 +123,24 @@ export function todayLine({ est = null, hole = null, report = null } = {}) {
     est && `${estText(est)} est.`,
   ].filter(Boolean);
   return parts.length ? `🧊 Ice: ${parts.join(', ')}` : null;
+}
+
+// ---------- The "On the ice" checklist ----------
+export const hourText = h => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
+const WEAK = { rain: 'Rain on the ice in the last two days', warm: 'Two days in a row above 36°F' };
+// Items for an iced water, in order: what is known about the ice (a warning when the agency says stay off or the
+// ice is weakening), frostbite cold, avalanche danger of Considerable or worse, then the gear ([[key, text]]).
+// line is todayLine's text; cold is coldLine's result; avy is the zone from avalanche-core.
+export function iceItems({ gear = [], line = null, unsafe = false, weak = null, cold = null, avy = null } = {}) {
+  const words = line?.replace(/^\S+ Ice: /, '').replace(/\.$/, '') ?? '';
+  const said = words ? `${words[0].toUpperCase()}${words.slice(1)}. ` : '';
+  const first = unsafe ? { tone: 'warn', text: `Stay off the ice: ${said.trim()}` }
+    : weak ? { tone: 'warn', text: `${WEAK[weak]}: ice weakens fast whatever its thickness. Stay off unless you can check it from shore. ${said}`.trim() }
+    : { tone: 'info', text: `${said || 'No ice report or estimate for this water. '}Check as you go: at least 4 in of clear ice on foot, twice that for white ice.` };
+  return [
+    { id: 'ice-now', ...first },
+    cold?.frostbite && { id: 'ice-cold', tone: 'warn', text: `Feels like ${Math.round(cold.feelsF)}°F at ${hourText(cold.h)}: bare skin can get frostbite in about 30 minutes. Cover face and hands, bring spare gloves.` },
+    avy?.level >= 3 && { id: 'ice-avy', tone: 'warn', text: `Avalanche danger is ${dangerText(avy.level)} (${avy.center}, ${avy.zone}): stay out from under steep snowy slopes on the way in and on the ice.`, link: avy.link ?? null },
+    ...gear.map(([k, text]) => ({ id: `ice-${k}`, text })),
+  ].filter(Boolean);
 }

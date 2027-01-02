@@ -102,7 +102,7 @@ export async function allIceReports() {
 }
 
 // ---------- The evidence for one water ----------
-// { rule (know-water's ice-on/ice-off estimate), holes (your measured ones, newest first), lastNote, report,
+// { rule (know-water's ice-on/ice-off estimate), holes (yours this season, newest first), lastNote, report,
 //   est ({ lo, hi, mid, frozenDays, anchored } in inches, or null), estNote (why there is no estimate), looked (the
 //   season's weather was read), saysOpen (open water was noted or reported, so no estimate), old (the weather is a
 //   saved copy), weak ('warm' | 'rain' | null), unsafe, iced }
@@ -112,7 +112,7 @@ export async function iceEvidence(lake, { logs = null, allLogs = null, lakes = n
   logs = [...logs].sort((a, b) => b.date.localeCompare(a.date));
   const rule = iceEstimate(lake, { logs, allLogs: allLogs ?? logs, lakes: lakes ?? [lake] });
   const lastNote = logs[0] ?? null, noteDays = lastNote ? dayDiff(lastNote.date, today) : null;
-  const holes = logs.filter(l => +l.thicknessIn > 0);
+  const holes = logs.filter(l => +l.thicknessIn > 0 && l.date >= seasonStart(today)); // this season's
   const report = await agencyIce(lake);
   const saysOpen = (noteDays != null && noteDays <= 14 && lastNote.state === 'open') || (report?.current && report.flag === 'open' && !(noteDays != null && noteDays <= 14));
   let est = null, estNote = null, weak = null, old = false, looked = false;

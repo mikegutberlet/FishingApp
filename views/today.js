@@ -38,6 +38,7 @@ export async function renderToday() {
     <div id="today-insight" class="card hidden" data-slot="days-like-today"></div>
     <div id="today-backup" class="card hidden"></div>
     <div id="today-camp" class="card hidden"></div>
+    <div id="today-ice" class="card hidden"></div>
     ${!lakes.length ? emptyState('🎣', 'Welcome! Find a water you fish, save it, and star it with ☆ to see its wind, bite windows, level and plants here every day.', ['🔎 Find a water', 'lakes'], ['🗺️ Open the map', 'map'])
       : !favs.length || editing ? `<div class="card"><h3>Your favorite waters</h3><p class="muted small">Star the waters you fish most. They show here with today's wind, bite windows, level and plants.</p>
         ${lakes.map(l => `<div class="fav-row"><span>${esc(l.name)}</span><button data-fav="${esc(l.id)}">${l.favorite ? '★' : '☆'}</button></div>`).join('')}
@@ -45,7 +46,7 @@ export async function renderToday() {
       : `<div class="today-carousel${favs.length > 1 ? ' multi' : ''}">${favs.map(l => `<div class="card today-lake" data-id="${esc(l.id)}">
           <div class="hero sky-clear"><div class="today-title"><b>${esc(l.name)}</b><span class="today-alert"></span><span>›</span></div>
             <div class="hero-now"><span class="hero-temp">–</span><div><div class="hero-sky">Loading forecast…</div><div class="hero-wind"></div></div></div></div>
-          <div class="grid today-grid"></div><div class="kw-today small" data-plan-for="${esc(l.id)}"></div><div data-report-for="${esc(l.id)}"></div></div>`).join('')}</div>
+          <div class="grid today-grid"></div><div class="kw-today small" data-ice-for="${esc(l.id)}"></div><div class="kw-today small" data-plan-for="${esc(l.id)}"></div><div data-report-for="${esc(l.id)}"></div></div>`).join('')}</div>
         ${favs.length > 1 ? `<div class="dots-row">${favs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}
         <p class="small"><a href="#" id="fav-edit">Change favorites</a></p>`}
     <div class="card map-card"><div class="map-card-head"><b>Map</b><span class="muted small">${lakes.length ? 'Your waters · tap to browse' : 'Tap to browse lakes and rivers'}</span><span>›</span></div><div id="today-map"></div></div>`;
@@ -61,6 +62,7 @@ export async function renderToday() {
   if (edit) edit.onclick = e => { e.preventDefault(); editing = true; renderToday(); };
   if (!editing) fillReportLines(el, favs);
   if (!editing) import('../game-plan.js').then(m => m.fillPlanLines(el, favs)).catch(() => {}); // "what to throw" line per water
+  import('./ice-today.js').then(m => { m.todayIce($('#today-ice', el)); if (!editing) m.fillIceLines(el, favs); }).catch(() => {}); // winter: agency ice reports, and the ice line per water
   if (!editing) el.querySelectorAll('.today-lake').forEach(card => {
     card.onclick = () => openLake(card.dataset.id);
     fillCard(card, favs.find(l => l.id === card.dataset.id));

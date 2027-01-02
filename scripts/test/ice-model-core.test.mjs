@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { seasonStart, iceRange, anchorRange, weakening, coldLine, drawdownFt, isIced, couldIceAt, todayLine, GUIDE } from '../../ice-model-core.js';
+import { seasonStart, iceRange, anchorRange, weakening, coldLine, drawdownFt, isIced, couldIceAt, todayLine, GUIDE, iceItems } from '../../ice-model-core.js';
 
 const { cases } = JSON.parse(readFileSync(new URL('./fixtures/ice-cases.json', import.meta.url), 'utf8'));
 const daysOf = c => c.t.map((t, i) => ({ t, snow: c.snow[i] }));
@@ -166,4 +166,42 @@ test('the thickness guide is the Minnesota DNR clear-ice table', () => {
   assert.deepEqual(GUIDE[0], ['Under 4 in', 'Stay off']);
   assert.deepEqual(GUIDE[1], ['4 in', 'On foot']);
   assert.equal(GUIDE.length, 6);
+});
+
+// ---------- The "On the ice" checklist items ----------
+const GEAR = [['picks', 'Ice picks around your neck'], ['spud', 'Spud bar']];
+test('iceItems: the evidence line leads, then the gear with stable ids', () => {
+  const items = iceItems({ gear: GEAR, line: '🧊 Ice: NDOW Dec 23: 5 to 7 in' });
+  assert.deepEqual(items.map(x => x.id), ['ice-now', 'ice-picks', 'ice-spud']);
+  assert.match(items[0].text, /NDOW Dec 23: 5 to 7 in/);
+  assert.match(items[0].text, /4 in of clear ice/);
+  assert.equal(items[0].tone, 'info');
+});
+test('iceItems: an agency stay-off line or weakening ice leads as a warning', () => {
+  const unsafe = iceItems({ gear: GEAR, line: '⚠️ Ice: NDOW Dec 23 says unsafe, stay off', unsafe: true });
+  assert.equal(unsafe[0].tone, 'warn');
+  assert.match(unsafe[0].text, /says unsafe, stay off/);
+  assert.doesNotMatch(unsafe[0].text, /4 in of clear ice/);
+  const weak = iceItems({ gear: GEAR, line: '🧊 Ice: about 6 to 9 in est.', weak: 'rain' });
+  assert.equal(weak[0].tone, 'warn');
+  assert.match(weak[0].text, /Rain on the ice/);
+  assert.match(iceItems({ gear: GEAR, weak: 'warm' })[0].text, /above 36°F/);
+});
+test('iceItems: with no evidence at all it still says how to check', () => {
+  const items = iceItems({ gear: GEAR });
+  assert.match(items[0].text, /No ice report or estimate/);
+});
+test('iceItems: frostbite cold and avalanche danger of Considerable or worse are warnings; milder ones are left out', () => {
+  const none = iceItems({ gear: GEAR, cold: { feelsF: 10, h: 8, gustMph: 12, frostbite: false }, avy: { level: 2, zone: 'Z', center: 'C', link: 'https://x' } });
+  assert.deepEqual(none.map(x => x.id), ['ice-now', 'ice-picks', 'ice-spud']);
+  const bad = iceItems({ gear: GEAR, cold: { feelsF: -22.4, h: 7, gustMph: 30, frostbite: true }, avy: { level: 3, zone: 'Central Sierra', center: 'Sierra Avalanche Center', link: 'https://x' } });
+  assert.deepEqual(bad.map(x => x.id), ['ice-now', 'ice-cold', 'ice-avy', 'ice-picks', 'ice-spud']);
+  assert.match(bad[1].text, /Feels like -22°F at 7 am/);
+  assert.match(bad[1].text, /frostbite/);
+  assert.equal(bad[1].tone, 'warn');
+  assert.match(bad[2].text, /Avalanche danger is Considerable \(Sierra Avalanche Center, Central Sierra\)/);
+  assert.equal(bad[2].link, 'https://x');
+});
+test('iceItems: the evidence reads as a sentence (capital first, one full stop)', () => {
+  assert.match(iceItems({ gear: GEAR, line: '🧊 Ice: your hole Dec 31: 8 in, about 7 to 10 in est.' })[0].text, /^Your hole Dec 31: 8 in, about 7 to 10 in est\. Check as you go/);
 });

@@ -6,17 +6,17 @@ import { esc, fmtDate, status } from '../ui.js';
 import { forLake } from '../states/index.js';
 import { ICE_STATES, iceLogsFor, allIceLogs, logIce } from '../know-water.js';
 import { iceEvidence, iceToday, couldIce, logHole, ICE_TYPES } from '../ice.js';
-import { GUIDE, span, estText } from '../ice-model-core.js';
+import { GUIDE, span, estText, hourText } from '../ice-model-core.js';
 import { dangerText } from '../avalanche-core.js';
 
 const ago = n => n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`;
 const day = iso => fmtDate(iso).replace(/, \d{4}$/, '');
-const hourText = h => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
 
 const holeText = h => [`<b>${+h.thicknessIn} in</b>`, h.iceType && esc(ICE_TYPES[h.iceType].toLowerCase()), +h.snowIn > 0 && `${+h.snowIn} in snow on top`].filter(Boolean).join(', ');
 
 function reportRow(lake, rep) {
   const S = forLake(lake);
+  if (!rep?.current && !couldIce(lake)) return null; // summer: nothing to say
   if (rep?.current) {
     const head = rep.inches ? span(rep.inches) : rep.cover != null ? `${rep.cover}% covered` : { unsafe: 'Unsafe ice', open: 'Ice-free', forming: 'Ice forming' }[rep.flag] ?? 'Ice mentioned';
     return `<b>${head}</b>${rep.inches && rep.cover != null ? `, ${rep.cover}% covered` : ''}
