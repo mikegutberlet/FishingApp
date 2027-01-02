@@ -10,7 +10,7 @@ import { openLake } from './lake.js';
 // The one line for a water from its evidence (a hole counts for 30 days), or null when there is nothing to say.
 const daysAgo = iso => Math.round((Date.now() - Date.parse(iso + 'T12:00')) / 864e5);
 export function evidenceLine(ev) {
-  const h = ev.holes[0];
+  const h = ev.lead?.hole;
   return todayLine({ est: ev.est, hole: h && daysAgo(h.date) <= 30 ? { inches: +h.thicknessIn, date: h.date } : null, report: ev.report });
 }
 // The same for a Today card, where weakening ice is the whole message.

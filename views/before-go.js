@@ -141,7 +141,9 @@ async function iceSection(lake, day, w) {
   try {
     const { couldIce, iceEvidence, avalancheAt, coldOn } = await import('../ice.js');
     if (!couldIce(lake, Date.parse(day + 'T12:00'))) return null;
-    const ev = await iceEvidence(lake);
+    // Today's saved look at the ice if there is one (the Ice card or Today made it), so the list doesn't wait on the network twice.
+    let ev = await iceEvidence(lake, { net: false });
+    if (ev.weatherDay !== localKey()) ev = await iceEvidence(lake);
     if (!ev.iced && !ev.unsafe) return null;
     const [{ evidenceLine }, { iceItems }, avy] = await Promise.all([import('./ice-today.js'), import('../ice-model-core.js'), avalancheAt(lake.lat, lake.lon).catch(() => null)]);
     return iceItems({ gear: ICE_GEAR, line: evidenceLine(ev), unsafe: ev.unsafe, weak: ev.weak, cold: coldOn(w, day), avy })

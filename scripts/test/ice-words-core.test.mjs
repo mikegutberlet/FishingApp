@@ -95,3 +95,42 @@ test('the summary uses only the newest dated lines', () => {
   const r = iceReport('Ice was 6 inches thick on 2/16/26. South Lake is frozen with about 3 inches of ice.', '2026-12-18', '2027-01-02');
   assert.deepEqual(r.inches, [3, 3]); assert.equal(r.date, '2026-12-18'); assert.equal(r.lines.length, 1);
 });
+
+// ---------- Review fixes: numbers that are not ice, "no ice" wording, more stay-off wording ----------
+const first = (s, d = '2026-12-28') => iceLines(s, d)[0];
+test('fish lengths, snow depth and safety advice are never read as ice inches', () => {
+  for (const s of [
+    'Ice fishing is good for trout averaging 14 inches.',
+    'Ice fishing has been good with trout ranging from 12 to 18 inches.',
+    'Ice anglers are catching perch measuring 8 to 10 inches.',
+    'The ice varies, with fish in the 10-22" range.',
+    'There is 6 inches of snow on the ice.',
+    'About 3 inches of slush on the ice makes travel hard.',
+    'NDOW recommends a minimum of 4 inches of clear ice for foot travel.',
+    'Anglers should have at least 4 inches of good ice before walking out.',
+    'It takes 5 inches of ice to hold a snowmobile.',
+  ]) assert.equal(first(s).inches, null, s);
+});
+test('real thickness wording still reads', () => {
+  assert.deepEqual(first('Ice measurements taken around the reservoir this week are averaging 5-7 inches of good, clear ice.').inches, [5, 7]);
+  assert.deepEqual(first('Ice measured varied from 3 to 6 inches.').inches, [3, 6]);
+  assert.deepEqual(first('The ice is at least 6 inches thick near the dam.').inches, [6, 6]);
+});
+test('the thinnest figure in a sentence is kept: "only 2 inches at the inlet", "less than 2 inches thick"', () => {
+  assert.deepEqual(first('The ice is 10 inches thick near the dam but only 2 inches at the inlet.').inches, [2, 10]);
+  assert.deepEqual(first('Ice is less than 2 inches thick.').inches, [0, 2]);
+  assert.deepEqual(first('There is under 3 inches of ice at the boat ramp.').inches, [0, 3]);
+});
+test('a second, larger number in the sentence never raises the figure', () => {
+  assert.deepEqual(first('The ice is 8 inches thick and trout are running 14 to 18 inches.').inches, [8, 8]);
+});
+test('"no ice" wording reads as open water', () => {
+  for (const s of ['There is no ice on the lake.', 'The lake has not frozen yet.', 'Ice came off last week.', 'Fishing has been excellent since ice-off.', 'The reservoir is not frozen.'])
+    assert.equal(first(s).flag, 'open', s);
+  assert.equal(first('No ice is considered 100% safe, and anglers should always exercise extreme caution.').flag, null);
+  assert.equal(first('Comins Lake is 95% ice covered with small segments of open water in the north lake and in the south lake.').flag, null);
+});
+test('more stay-off wording', () => {
+  for (const s of ['The ice is rotten and dangerous.', 'Ice is not recommended for travel.', 'Keep off the ice until it thickens.'])
+    assert.equal(first(s).flag, 'unsafe', s);
+});

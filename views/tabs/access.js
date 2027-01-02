@@ -320,8 +320,10 @@ function paintNow(el, ctx) {
   el.innerHTML = `<div class="card"><h3>Today</h3><div class="gt-chips">${parts.join('')}</div>
     <p class="muted small" style="margin-top:8px">${now.failed?.length ? `<b>Didn’t answer: ${esc(now.failed.join(', '))}.</b> ` : ''}Snow from NRCS SNOTEL stations and the Open-Meteo model; fires from the national interagency fire feed (NIFC). Checked ${fmtDate(now.fetchedAt)} ${new Date(now.fetchedAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })} · <a href="#" data-now-refresh>refresh</a></p></div>`;
   el.querySelector('[data-now-refresh]').onclick = e => { e.preventDefault(); el.querySelector('[data-now-refresh]').textContent = 'checking…'; ctx.refreshNow?.(); };
-  // Avalanche danger where the water is, when a center forecasts there and has a rating today (none in Nevada).
+  // Avalanche danger where the water is, October to May on waters high enough for snow, when a center forecasts
+  // there and has a rating today (none in Nevada).
   Promise.all([import('../../ice.js'), import('../../avalanche-core.js')]).then(async ([ice, { dangerText }]) => {
+    if (!ice.couldIce(ctx.lake)) return; // snow country in the cold months only
     const a = await ice.avalancheAt(ctx.lake.lat, ctx.lake.lon), d = a?.zone && dangerText(a.level), chips = el.querySelector('.gt-chips');
     if (!d || !chips) return;
     chips.insertAdjacentHTML('beforeend', `<div class="gt-chip ${a.level >= 3 ? 'no' : ''}" data-avy><span>🏔️</span><div><b>Avalanche danger: ${d}</b><div class="small">${esc(a.advice ?? '')}</div>

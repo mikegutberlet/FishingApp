@@ -3,16 +3,17 @@
 // today's warnings, and the buttons to note the ice or log a hole. See ice.js and ice-model-core.js.
 import { db } from '../db.js';
 import { esc, fmtDate, status } from '../ui.js';
+import { localKey } from '../forecast.js';
 import { forLake } from '../states/index.js';
 import { ICE_STATES, iceLogsFor, allIceLogs, logIce } from '../know-water.js';
 import { iceEvidence, iceToday, couldIce, logHole, ICE_TYPES } from '../ice.js';
-import { GUIDE, span, estText, hourText } from '../ice-model-core.js';
+import { GUIDE, span, estText, hourText, shortDay } from '../ice-model-core.js';
 import { dangerText } from '../avalanche-core.js';
 
 const ago = n => n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`;
 const day = iso => fmtDate(iso).replace(/, \d{4}$/, '');
 
-const holeText = h => [`<b>${+h.thicknessIn} in</b>`, h.iceType && esc(ICE_TYPES[h.iceType].toLowerCase()), +h.snowIn > 0 && `${+h.snowIn} in snow on top`].filter(Boolean).join(', ');
+const holeText = h => [`<b>${+h.thicknessIn} in</b>`, ICE_TYPES[h.iceType] && esc(ICE_TYPES[h.iceType].toLowerCase()), +h.snowIn > 0 && `${+h.snowIn} in snow on top`].filter(Boolean).join(', ');
 
 function reportRow(lake, rep) {
   const S = forLake(lake);
@@ -28,10 +29,12 @@ function reportRow(lake, rep) {
   return S?.reportFor ? `<span class="muted">Nothing about ice in ${esc(S.agency)}'s latest report for this water.</span>` : null;
 }
 
-function estimateRow(ev) {
+function estimateRow(ev, pending) {
+  if (ev.unsafe) return '<span class="muted">None shown: the agency says stay off.</span>';
   if (ev.est) return `<b>roughly ${estText(ev.est).replace(/^about /, '')}</b>
-    <div class="muted small">${ev.est.frozenDays ? `From ${ev.est.frozenDays} freezing day${ev.est.frozenDays === 1 ? '' : 's'} at this water` : 'From your measurement'}${ev.est.anchored && ev.est.frozenDays ? ', corrected by what was measured' : ''}. <b>Not a measurement.</b>${ev.old ? ' Weather saved earlier.' : ''}</div>`;
+    <div class="muted small">${ev.est.frozenDays ? `From ${ev.est.frozenDays} freezing day${ev.est.frozenDays === 1 ? '' : 's'} at this water` : 'From what was measured'}${ev.est.anchored && ev.est.frozenDays ? ', corrected by what was measured' : ''}. <b>Not a measurement.</b>${ev.old ? ` Weather saved ${shortDay(ev.weatherDay)}.` : ''}</div>`;
   if (ev.saysOpen) return '<span class="muted">None: open water was reported.</span>';
+  if (pending) return '<span class="muted">Working it out from the season\'s weather…</span>';
   if (ev.estNote) return `<span class="muted">${esc(ev.estNote)}</span>`;
   return ev.looked ? '<span class="muted">No ice yet by the weather: not enough freezing days so far.</span>' : null;
 }
@@ -50,22 +53,35 @@ function todayHtml({ cold, avy, dropFt }) {
 
 export async function renderIceCard(lake, el, redraw) {
   const [logs, all, lakes] = await Promise.all([lake.unsaved ? [] : iceLogsFor(lake.id), allIceLogs(), db.all('lakes')]);
-  if (couldIce(lake) || logs.length) el.innerHTML = '<div class="card"><h3>🧊 Ice</h3><p class="muted small">Checking the ice…</p></div>';
-  const ev = await iceEvidence(lake, { logs, allLogs: all, lakes });
-  if (!el.isConnected) return;
-  const ice = ev.rule;
-  if (!ice && !ev.iced && !ev.est && !ev.report?.current && !logs.length) { el.innerHTML = ''; return; }
   logs.sort((a, b) => b.date.localeCompare(a.date));
-  const hole = ev.holes[0];
+  const given = { logs, allLogs: all, lakes };
+  // What the phone already has first (your holes, the agency's line, a look at the weather saved earlier), so the
+  // card never waits on the network; then the season's weather, fetched once a day.
+  let ev = await iceEvidence(lake, { ...given, net: false });
+  if (!el.isConnected) return;
+  const pending = ev.wanted && ev.weatherDay !== localKey() && navigator.onLine !== false;
+  paint(lake, el, redraw, logs, ev, pending);
+  if (!pending) return;
+  ev = await iceEvidence(lake, given);
+  // Not while a hole is being typed in.
+  if (el.isConnected && el.querySelector('.kw-hole:not(.hidden)') == null) paint(lake, el, redraw, logs, ev, false);
+}
+
+function paint(lake, el, redraw, logs, ev, pending) {
+  const ice = ev.rule;
+  if (!ice && !ev.iced && !ev.est && !ev.report?.current && !logs.length) { el.innerHTML = pending ? '<div class="card"><h3>🧊 Ice</h3><p class="muted small">Checking the ice…</p></div>' : ''; return; }
+  const lead = ev.lead, hole = lead?.hole;
   const going = ice?.state === 'going';
   const rows = [
-    hole && ['Your last hole', `${holeText(hole)}<div class="muted small">${day(hole.date)}, ${ago(Math.max(0, Math.round((Date.now() - Date.parse(hole.date + 'T12:00')) / 864e5)))}${hole.note ? ` · ${esc(hole.note)}` : ''}</div>`],
+    hole && ['Your last hole', `${holeText(hole)}${lead.count > 1 ? ` <span class="muted small">(thinnest of ${lead.count} holes that day)</span>` : ''}<div class="muted small">${day(hole.date)}, ${ago(Math.max(0, Math.round((Date.now() - Date.parse(hole.date + 'T12:00')) / 864e5)))}${hole.note ? ` · ${esc(hole.note)}` : ''}</div>`],
     ['Reported', reportRow(lake, ev.report)],
-    ['Estimate', estimateRow(ev)],
+    ['Estimate', estimateRow(ev, pending)],
   ].filter(r => r && r[1]);
+  // A thaw or rain only matters where there is ice to weaken.
+  const weak = ev.weak && (ev.iced || ev.est || hole) ? ev.weak : null;
   el.innerHTML = `<div class="card kw-icecard"><h3>🧊 Ice</h3>
     ${ev.unsafe ? `<div class="kw-warn kw-bad small">⚠️ <b>${esc(ev.report.agency)} says stay off</b> (${day(ev.report.date)}): “${esc(ev.report.lines.find(l => l.flag === 'unsafe')?.text ?? '')}”</div>` : ''}
-    ${ev.weak || going ? `<div class="kw-warn small">⚠️ <b>Stay off the ice.</b> ${ev.weak === 'rain' ? 'Rain on the ice in the last two days' : ev.weak === 'warm' ? 'Two days in a row above 36°F' : 'The ice is likely going out'}: ice weakens fast whatever its thickness.${going ? ' Spring ice is rotten.' : ''}</div>` : ''}
+    ${weak || going ? `<div class="kw-warn small">⚠️ <b>Stay off the ice.</b> ${weak === 'rain' ? 'Rain on the ice in the last two days' : weak === 'warm' ? 'Two days in a row above 36°F' : 'The ice is likely going out'}: ice weakens fast whatever its thickness.${going ? ' Spring ice is rotten.' : ''}</div>` : ''}
     ${rows.length ? `<div class="kw-lines">${rows.map(([k, v]) => `<div class="kw-line"><span class="muted small">${k}</span><div>${v}</div></div>`).join('')}</div>` : ''}
     ${ice ? `<p><b>${esc(ice.text)}</b></p>
       <p class="muted small">${esc(ice.basis)} (${Math.round(+lake.elevationFt).toLocaleString()} ft${Math.abs(ice.e - lake.elevationFt) > 200 ? `, counts like ${Math.round(ice.e / 100) * 100} ft at this latitude` : ''}). Snowy winters run late, dry ones early.</p>` : ''}
@@ -90,6 +106,8 @@ export async function renderIceCard(lake, el, redraw) {
     el.querySelector('[data-hole-cancel]').onclick = () => form.classList.add('hidden');
     form.onsubmit = async e => {
       e.preventDefault();
+      if (form.dataset.saving) return; // a second tap while the phone finds where you are
+      form.dataset.saving = '1';
       const f = Object.fromEntries(new FormData(form));
       // Where you stand, if the phone answers within a few seconds; the hole is saved either way.
       const at = form.gps.checked ? await new Promise(res => navigator.geolocation.getCurrentPosition(p => res(p.coords), () => res(null), { timeout: 5000, maximumAge: 60000 })) : null;

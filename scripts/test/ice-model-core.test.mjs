@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { seasonStart, iceRange, anchorRange, weakening, coldLine, drawdownFt, isIced, couldIceAt, todayLine, GUIDE, iceItems } from '../../ice-model-core.js';
+import { seasonStart, iceRange, anchorRange, weakening, coldLine, drawdownFt, isIced, couldIceAt, todayLine, GUIDE, iceItems, estText, span, leadHole, beyondTuned, weatherStale } from '../../ice-model-core.js';
 
 const { cases } = JSON.parse(readFileSync(new URL('./fixtures/ice-cases.json', import.meta.url), 'utf8'));
 const daysOf = c => c.t.map((t, i) => ({ t, snow: c.snow[i] }));
@@ -114,7 +114,7 @@ test('a reservoir that dropped a foot or more in two weeks', () => {
 });
 
 test('what counts as iced', () => {
-  const cur = { current: true, flag: null }, none = { noteDays: null, noteState: null, report: null, lo: null, ruleState: null };
+  const cur = { current: true, flag: null, inches: [5, 7] }, none = { noteDays: null, noteState: null, report: null, lo: null, ruleState: null };
   assert.equal(isIced(none), false);
   assert.equal(isIced({ ...none, noteDays: 14, noteState: 'iced' }), true);
   assert.equal(isIced({ ...none, noteDays: 15, noteState: 'iced' }), false);
@@ -204,4 +204,39 @@ test('iceItems: frostbite cold and avalanche danger of Considerable or worse are
 });
 test('iceItems: the evidence reads as a sentence (capital first, one full stop)', () => {
   assert.match(iceItems({ gear: GEAR, line: '🧊 Ice: your hole Dec 31: 8 in, about 7 to 10 in est.' })[0].text, /^Your hole Dec 31: 8 in, about 7 to 10 in est\. Check as you go/);
+});
+
+// ---------- Review fixes ----------
+test('estText never rounds the low end up', () => {
+  assert.equal(estText({ lo: 3.5, hi: 7.4 }), 'about 3 to 7 in');
+  assert.equal(estText({ lo: 3.9, hi: 6.6 }), 'about 3 to 7 in');
+  assert.equal(estText({ lo: 4, hi: 7 }), 'about 4 to 7 in');
+});
+test('span: a figure that starts at nothing reads "under"', () => {
+  assert.equal(span([0, 2]), 'under 2 in');
+});
+test('isIced: an agency line with no figure, cover or stay-off does not decide it', () => {
+  const none = { noteDays: null, noteState: null, report: null, lo: null, ruleState: null };
+  assert.equal(isIced({ ...none, report: { current: true, flag: null, inches: null, cover: null } }), false);
+  assert.equal(isIced({ ...none, report: { current: true, flag: null, inches: null, cover: null }, ruleState: 'iced' }), true);
+  assert.equal(isIced({ ...none, report: { current: true, flag: null, inches: [5, 7], cover: null } }), true);
+  assert.equal(isIced({ ...none, report: { current: true, flag: null, inches: null, cover: 95 } }), true);
+  assert.equal(isIced({ ...none, report: { current: true, flag: null, inches: null, cover: 10 } }), false);
+  assert.equal(isIced({ ...none, report: { current: true, flag: 'unsafe', inches: null, cover: null } }), true);
+});
+test('leadHole: on the newest day the thinnest hole leads, with how many were drilled', () => {
+  const holes = [{ date: '2027-01-02', thicknessIn: 9, id: 'a' }, { date: '2027-01-02', thicknessIn: 3, id: 'b' }, { date: '2026-12-20', thicknessIn: 2, id: 'c' }];
+  assert.deepEqual(leadHole(holes), { hole: holes[1], count: 2 });
+  assert.deepEqual(leadHole([holes[2]]), { hole: holes[2], count: 1 });
+  assert.equal(leadHole([]), null);
+});
+test('beyondTuned: no number for waters bigger or deeper than the ones the estimate was tuned on', () => {
+  assert.equal(beyondTuned({ acres: 960, maxDepthFt: 328 }), true);   // Donner Lake: rarely freezes over
+  assert.equal(beyondTuned({ acres: 4000, maxDepthFt: null }), true);
+  assert.equal(beyondTuned({ acres: 1593, maxDepthFt: 67 }), false);  // South Fork Reservoir
+  assert.equal(beyondTuned({ acres: null, maxDepthFt: null }), false);
+});
+test('weatherStale: a saved season more than 3 days old gives no estimate', () => {
+  assert.equal(weatherStale('2026-12-30', '2027-01-02'), false);
+  assert.equal(weatherStale('2026-12-29', '2027-01-02'), true);
 });

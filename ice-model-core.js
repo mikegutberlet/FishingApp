@@ -86,12 +86,13 @@ export function coldLine(hours = []) {
 export const drawdownFt = change14 => Number.isFinite(change14) && change14 <= -1 ? -change14 : null;
 
 // Is the water iced, for the ice gear, the avalanche line and the Today line? Your own note from the last two weeks
-// decides it. Otherwise: a current agency ice line (unless it says ice-free, or only that ice is forming), an
-// estimate whose low end is 2 in or more, or the elevation-and-date rule (know-water.js).
+// decides it. Otherwise: a current agency ice line that says stay off, gives a thickness or has the lake at least
+// half covered (one that only mentions ice decides nothing; ice-free means not iced), an estimate whose low end is
+// 2 in or more, or the elevation-and-date rule (know-water.js).
 export function isIced({ noteDays = null, noteState = null, report = null, lo = null, ruleState = null } = {}) {
   if (noteDays != null && noteDays <= 14 && noteState) return noteState !== 'open';
   if (report?.current && report.flag === 'open') return false;
-  if (report?.current && report.flag !== 'forming') return true;
+  if (report?.current && (report.flag === 'unsafe' || (report.flag !== 'forming' && (report.inches || report.cover >= 50)))) return true;
   return lo >= 2 || ruleState === 'iced';
 }
 
@@ -108,8 +109,22 @@ export const GUIDE = [
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const shortDay = iso => `${MON[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}`;
-export const span = ([a, b]) => a === b ? `${a} in` : `${a} to ${b} in`;
-export const estText = est => `about ${span([Math.round(est.lo), Math.round(est.hi)])}`;
+export const span = ([a, b]) => a === b ? `${a} in` : a === 0 ? `under ${b} in` : `${a} to ${b} in`;
+// The low end is never rounded up.
+export const estText = est => `about ${span([Math.floor(est.lo), Math.max(Math.floor(est.lo), Math.round(est.hi))])}`;
+
+// Your holes, newest first: the one that leads is the thinnest drilled on the newest day. { hole, count (that day) }.
+export function leadHole(holes = []) {
+  const day = holes.filter(h => h.date === holes[0]?.date);
+  return day.length ? { hole: day.reduce((a, b) => +b.thicknessIn < +a.thicknessIn ? b : a), count: day.length } : null;
+}
+
+// The estimate was tuned on reservoirs and lakes up to about 1,600 acres and 70 ft deep. Far bigger or deeper water
+// holds its heat and freezes late, in part or not at all (Donner Lake), so it gets no number.
+export const beyondTuned = ({ acres = null, maxDepthFt = null } = {}) => +acres > 3000 || +maxDepthFt > 150;
+
+// A saved copy of the season's weather is good for three days: after that a thaw could have come and gone unseen.
+export const weatherStale = (savedDay, today) => Math.round((Date.parse(today + 'T12:00') - Date.parse(savedDay + 'T12:00')) / 864e5) > 3;
 
 // The one line a Today card shows: { est, hole: { inches, date }, report: { agency, date, inches, cover, flag,
 // current } }. An agency stay-off line leads and drops the estimate; an agency ice-free line says nothing.
