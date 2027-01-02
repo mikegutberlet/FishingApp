@@ -242,6 +242,9 @@ export function mentions(text, name) {
   return new RegExp(`\\b${b}\\b(?:[\\s,]+[\\w'’-]+){0,3}?[\\s,]+${kind.source.replace(/\\b/g, '')}\\b`, 'i').test(text) || (/^Lake /i.test(bare) && new RegExp(`\\blake\\s+${b}\\b`, 'i').test(text));
 }
 
+// The whole Recreation Report as the nightly job stored it: { updatedAt, reports: [{ zone, date, url, items }] }.
+export const recreationReport = () => d.load('reports');
+
 // What ODFW writes about a water: this week's Recreation Report lines that name it, and its stocking-map notes.
 export async function reportFor(lake) {
   const [w, r] = await Promise.all([d.load('waters'), d.load('reports')]);
